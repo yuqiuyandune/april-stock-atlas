@@ -1,33 +1,33 @@
 {
-"updated": "2026-12-01",
+"updated": "2026-12-04",
 "sources": {
 "fomc": {
-"ok": "2026-12-01",
+"ok": "2026-12-04",
 "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
 "n": 11
 },
 "cpi": {
-"ok": "2026-12-01",
+"ok": "2026-12-04",
 "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
 "n": 14
 },
 "jobs": {
-"ok": "2026-12-01",
+"ok": "2026-12-04",
 "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
 "n": 14
 },
 "ppi": {
-"ok": "2026-12-01",
+"ok": "2026-12-04",
 "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
 "n": 14
 },
 "bea": {
-"ok": "2026-12-01",
+"ok": "2026-12-04",
 "url": "https://www.bea.gov/news/schedule/full",
 "n": 10
 },
 "nyse": {
-"ok": "2026-12-01",
+"ok": "2026-12-04",
 "url": "https://www.nyse.com/markets/hours-calendars",
 "n": 27
 }
