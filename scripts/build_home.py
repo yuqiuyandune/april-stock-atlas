@@ -28,6 +28,7 @@ LOC = {"zh": "zh-CN", "tw": "zh-TW", "en": "en"}
 NAV = [  # (key, href, zh, tw, en)
     ("home", "/", "今日", "今日", "Today"),
     ("ins", "/insider/", "内部人", "內部人", "Insiders"),
+    ("opt", "/options/", "期权", "選擇權", "Options"),
     ("inst", "/institutions/", "机构", "機構", "Funds"),
     ("earn", "/earnings/", "财报", "財報", "Earnings"),
     ("cal", "/calendar/", "日历", "日曆", "Calendar"),
@@ -141,6 +142,7 @@ T = {
 }
 MODULES = [  # (href or None, zh name, zh desc, tw name, tw desc, en name, en desc)
     ("/insider/", "内部人", "高管和董事在公开市场的真实买卖，每天更新。", "內部人", "高管和董事在公開市場的真實買賣，每天更新。", "Insiders", "Open-market buying and selling by officers and directors, daily."),
+    ("/options/", "期权", "大盘、重点个股和内部人在买的公司，期权成交和大额新开仓。", "選擇權", "大盤、重點個股和內部人在買的公司，選擇權成交和大額新建倉。", "Options", "Options volume and large new positions in the index, key stocks and insider buys."),
     ("/earnings/", "财报", "重点公司的季度财报解读和三情景估值。", "財報", "重點公司的季度財報解讀和三情境估值。", "Earnings", "Quarterly earnings reviews with three valuation scenarios."),
     ("/calendar/", "日历", "CPI、议息、PCE 和休市，美东和北京时间。", "日曆", "CPI、利率決議、PCE 和休市，美東和北京時間。", "Calendar", "CPI, the Fed, PCE and holidays, in ET and Beijing time."),
     ("/market/volume/", "量价分析", "每天收盘后，大盘、板块和重点个股的涨跌和成交量。", "量價分析", "每天收盤後，大盤、板塊和重點個股的漲跌和成交量。", "Price and volume", "After every close: moves and volume for the index, sectors and key stocks."),
@@ -308,7 +310,7 @@ a.mod:hover{border-color:var(--accent)}
 .chip.tag.up{color:#0b7a52}.chip.tag.dn{color:#c0362c}
 .vsum{margin:8px 0 0;padding:0;list-style:none}.vsum li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
 .empty{color:var(--muted);font-size:14px;padding:12px 0;border-top:1px solid var(--line)}
-@media (max-width:900px){.box.wide .vsum{grid-template-columns:1fr}.earn3{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr;gap:16px}}
+@media (max-width:900px){.box.wide .vsum{grid-template-columns:1fr}.earn3{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media (max-width:700px){.tiles{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.tiles::-webkit-scrollbar{display:none}.tile{flex:0 0 136px}}
 @media (max-width:560px){.box{padding:16px}.sig{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.tk{grid-column:1/-1;justify-self:start;padding:3px 10px;font-size:13px}.home{gap:18px;padding-top:18px}}
 """

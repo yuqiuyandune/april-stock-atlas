@@ -223,7 +223,11 @@ def main():
     # Nasdaq stamps the chain with today's date even on a weekend or a market holiday: roll those back to the last session
     mp = os.path.join(ROOT, "data", "macro.json")
     closed = {e["date"] for e in json.load(open(mp, encoding="utf-8"))["events"] if e["kind"] == "closed"} if os.path.exists(mp) else set()
+    from zoneinfo import ZoneInfo
+    now_et = dt.datetime.now(ZoneInfo("America/New_York"))
     def session(d):
+        # before the open, today's stamp still carries the previous session
+        if d == now_et.date() and (now_et.hour, now_et.minute) < (9, 30): d -= dt.timedelta(days=1)
         while d.weekday() >= 5 or d.isoformat() in closed: d -= dt.timedelta(days=1)
         return d
     for sym, cls, group, name in universe:
