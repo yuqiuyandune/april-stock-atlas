@@ -885,9 +885,12 @@ async function loadHistory(){if(state.histState!=="idle")return;state.histState=
 function companyIndex(){const src=H(),key=src.length+"|"+(src[0]&&src[0].date);if(state.idxCache&&state.idxCache.key===key)return state.idxCache.list;
   const m={};for(const d of src)for(const c of d.companies||[]){const k=coKey(c);const e=m[k]||(m[k]={key:k,cik:c.cik,ticker:c.ticker,name:c.name,sector:c.sector});if(c.ticker&&!e.ticker)e.ticker=c.ticker}
   const list=Object.values(m);state.idxCache={key,list};return list}
+// names match from the start of a word: "ONEN" must not find EXPONENT or BEN-HAMOU RONEN
+const WN=x=>" "+String(x||"").toUpperCase().replace(/[^A-Z0-9&]+/g," ").trim();
 function findCompanies(q){const Q=q.trim().toUpperCase();if(!Q)return[];const idx=companyIndex();
   const ex=idx.filter(c=>(c.ticker||"").toUpperCase()===Q);if(ex.length)return ex;
-  return idx.filter(c=>(c.ticker||"").toUpperCase().startsWith(Q)||c.name.toUpperCase().includes(Q)).slice(0,12)}
+  const QW=WN(Q);
+   return idx.filter(c=>(c.ticker||"").toUpperCase().startsWith(Q)||(QW.length>1&&WN(c.name).includes(QW))).slice(0,12)}
 const filingUrl=p=>{const m=/^edgar\/data\/(\d+)\/([\d-]+)\.txt$/.exec(p||"");return m?`https://www.sec.gov/Archives/edgar/data/${m[1]}/${m[2].replace(/-/g,"")}/${m[2]}-index.htm`:null};
 const edgarLink=id=>`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(id)}&type=4&owner=include&count=40`;
 let PLOT=[];
@@ -1092,8 +1095,8 @@ function personDetail(t,HD){const P=state.person,rows=[],cos={},to={b:0,s:0,eb:0
 function p144(t,HD,P){const xs=[];for(const d of HD)for(const x of d.f144||[])if(pkey(x.person)===P)xs.push({...x,date:d.date});if(!xs.length)return"";
   xs.sort((a,b)=>a.date<b.date?1:-1);
   return `<div class="eyebrow" style="margin-top:18px">${t.f144Title}${qm("f144")}</div><div class="rank">${xs.slice(0,12).map(x=>`<button type="button" class="co cl" data-co="${esc(x.cik)}"><span class="tk">${esc(x.ticker||"—")}</span><span class="who"><b>${esc(x.name)}</b><span>${t.f144When(x.sale_date?md(x.sale_date):"—")}${x.plan?" · 10b5-1":""}</span></span><span class="amt neg">${m144(x)}<small>${Number(x.shares||0).toLocaleString("en-US")} ${t.shUnit}</small></span></button>`).join("")}</div>`}
-function findPeople(q,HD){const Q=pkey(q);if(Q.length<3)return[];const m=new Map();
-  for(const d of HD)for(const c of d.companies||[])for(const f of c.filings||[])for(const o of owners(f.who)){const k=pkey(o.name);if(k.includes(Q)&&!m.has(k))m.set(k,{name:o.name,roles:o.roles,ticker:c.ticker})}
+function findPeople(q,HD){const Q=pkey(q);if(Q.length<3)return[];const QW=WN(Q);const m=new Map();
+  for(const d of HD)for(const c of d.companies||[])for(const f of c.filings||[])for(const o of owners(f.who)){const k=pkey(o.name);if(WN(k).includes(QW)&&!m.has(k))m.set(k,{name:o.name,roles:o.roles,ticker:c.ticker})}
   return [...m.values()].slice(0,10)}
 function openPerson(n){state.person=pkey(n);state.co=null;state.view="search";state.q="";try{history.pushState(null,"","#p="+encodeURIComponent(state.person))}catch(e){}render();window.scrollTo({top:0})}
 

@@ -146,8 +146,15 @@ def flags_for():
     for a in (funds or {}).get("selling", []): out.setdefault(a["t"], []).append("fundsSell")
     return {k: sorted(set(v)) for k, v in out.items()}
 
+PAGES = set()   # tickers with a company page (/s/<T>.html); filled by build() from the built site
+
+def slink(t):
+    """Company page if it was built (only stocks with Form 4 trades get one); otherwise the insider search,
+    which says plainly that there are no insider trades and links to EDGAR. A missing /s/ page falls back to the homepage."""
+    return f"/s/{E(t)}.html" if t in PAGES else f"/insider/#t={E(t)}"
+
 def tk(r):
-    return f'<a href="/s/{E(r["t"])}.html"><b>{E(r["t"])}</b></a>' if r.get("t") else f'<span class="nm">{E((r.get("name") or "").title())}</span>'
+    return f'<a href="{slink(r["t"])}"><b>{E(r["t"])}</b></a>' if r.get("t") else f'<span class="nm">{E((r.get("name") or "").title())}</span>'
 
 def fund_card(f, l):
     t = T[l]
@@ -177,7 +184,7 @@ def stake_row(s, l, watch):
     note = E((s.get("purpose") or "")[:180] + ("…" if s.get("purpose") and len(s["purpose"]) > 180 else ""))
     w = f'<span class="wl">{t["watch"]}</span>' if s["t"] in watch else ""
     filer = E(s["filer"]) + (f' <small>+{s["filers"] - 1}</small>' if s.get("filers", 1) > 1 else "")
-    return (f'<tr><td class="num">{md(s["filed"], l)}</td><td><a href="/s/{E(s["t"])}.html"><b>{E(s["t"])}</b></a> {w}<small>{E(s["issuer"] or "")}</small></td>'
+    return (f'<tr><td class="num">{md(s["filed"], l)}</td><td><a href="{slink(s["t"])}"><b>{E(s["t"])}</b></a> {w}<small>{E(s["issuer"] or "")}</small></td>'
             f'<td><span class="kd k{s["kind"].replace("/", "")}">{kind}</span></td><td><a href="{E(s["url"])}" rel="noopener" target="_blank">{filer}</a></td>'
             f'<td class="num">{(str(s["pct"]) + "%") if s.get("pct") is not None else "–"}</td><td class="nt" lang="en">{note}</td></tr>')
 
@@ -216,6 +223,7 @@ def build(out, page):
     funds = load("funds.json"); stakes = load("stakes.json")
     if not funds and not stakes: return None
     watch = watchlist()
+    PAGES.clear(); PAGES.update(f[:-5] for f in (os.listdir(f"{out}/s") if os.path.isdir(f"{out}/s") else []) if f.endswith(".html"))
     blocks = []
     for l in LANGS:
         t = T[l]; parts = []
