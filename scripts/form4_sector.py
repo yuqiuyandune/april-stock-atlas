@@ -342,6 +342,20 @@ RX = {
     # shares sold by a lender / margin call / foreclosure on pledged shares: not the insider's decision
     "forced": re.compile(r"margin call|foreclos\w*|(lender|pledgee|bank)\b[^.]{0,80}\b(sold|sell|sale|exercised|enforce\w*)|"
                          r"(sold|sale)[^.]{0,80}\b(by|to) the (lender|pledgee)", re.I),
+    # sales whose reason is stated as estate / tax / retirement planning or diversification: real sales, but
+    # the insider says it is not a view on the stock
+    "plansale": re.compile(r"(estate|tax|financial|retirement|wealth)[- ](and tax )?planning|diversif\w*|liquidity needs|"
+                           r"personal (financial planning|reasons)|(upcoming|planned|anticipated) retirement|"
+                           r"in connection with (his|her|the reporting person'?s) retirement", re.I),
+    # sold off-market to named buyers (purchase agreement, block trade)
+    "private": re.compile(r"privately[- ]negotiated|(securities|stock|share) purchase agreement|block trade|"
+                          r"private (sale|transaction)|to (an|the) investor\b|unaffiliated third[- ]party purchaser", re.I),
+    # sale of shares the insider received as pay (vested awards, earlier option exercises)
+    "compsale": re.compile(r"(sold|sale|disposed)[^.]{0,100}(had vested|were vested|upon (the )?vesting|"
+                           r"acquired (upon|through|pursuant to) (the )?(exercise|vesting|settlement)|received upon)|"
+                           r"shares sold (had been|were) (awarded|granted|acquired|received)", re.I),
+    # transfer under a divorce decree or court order: not the insider's decision
+    "court": re.compile(r"domestic relations|divorce|dissolution of marriage|court order|pursuant to a (final )?judgment", re.I),
     # contribution to an exchange fund (swap of stock for fund units): no sale in the market
     "exchfund": re.compile(r"exchange fund", re.I),
     # the trade was made by a fund the reporting director / officer manages (VC, PE, hedge fund)
@@ -417,9 +431,9 @@ def via_entity(tx):
 
 # Flags that keep a trade out of "effective" purchases / sales
 EFF_BUY_EXCL = {"plan", "offering", "recap", "spac", "drip", "fund", "nontraded", "nonequity", "internal", "stale"}
-EFF_SELL_EXCL = {"plan", "exercise", "tax", "forced", "offering", "spac", "drip", "fund", "nontraded", "nonequity", "internal", "stale"}
+EFF_SELL_EXCL = {"plan", "exercise", "tax", "forced", "court", "plansale", "private", "compsale", "offering", "spac", "drip", "fund", "nontraded", "nonequity", "internal", "stale"}
 # "inst": effective, but by a fund / company holder -> reported apart from individual insiders
-FLAG_ORDER = ["plan", "exercise", "tax", "forced", "offering", "recap", "spac", "drip", "fund", "nontraded", "nonequity", "internal",
+FLAG_ORDER = ["plan", "exercise", "tax", "forced", "court", "plansale", "private", "compsale", "offering", "recap", "spac", "drip", "fund", "nontraded", "nonequity", "internal",
               "stale", "inst", "affiliate", "small", "late", "fx", "fx_unknown", "ccy_note", "price_error"]
 
 
@@ -591,6 +605,13 @@ def parse_filing(txt, filed=None):
                 fl.add("tax")
             if RX["forced"].search(ft):
                 fl.add("forced")
+            # footnotes on the trade itself (not the holdings column): reasons stated for this sale
+            core = {e.get("id") for part in ("securityTitle", "transactionDate", "transactionCoding", "transactionAmounts")
+                    for el in tx.findall(part) for e in el.iter("footnoteId")}
+            ct = " ".join(notes.get(i, "") for i in core) + " " + remarks
+            for k in ("court", "plansale", "private", "compsale"):
+                if RX[k].search(ct):
+                    fl.add(k)
             if OFFER_S_RX.search(ft):
                 fl.add("offering")
         if filed and dte:
