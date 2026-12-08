@@ -308,24 +308,52 @@ def _f(v):
 
 # ---- transaction classification (footnote / filing based) ----
 RX = {
-    "plan": re.compile(r"10b5-1", re.I),
+    "plan": re.compile(r"10b5-?[1l]|pre-?arranged|pre-?scheduled|(written|pre-?established|predetermined) (trading |sales? )?plan|"
+                       r"automatic sale instructions?|sell[- ]to[- ]cover instruction", re.I),
     "offering": re.compile(r"initial public offering|\bIPO\b|underwritten|public offering|private placement|"
                            r"registered direct|subscription agreement|concurrent (private )?placement|offering price|"
-                           r"purchase agreement|per unit|units? (each )?consist|unit purchase", re.I),
+                           r"purchase agreement|per unit|units? (each )?consist|unit purchase|"
+                           r"(purchased|acquired|bought|subscribed|issued)[^.]{0,60}\b(directly )?from the (issuer|company)\b|\bPIPE\b|"
+                           r"at[- ]the[- ]market (offering|program)|through its sales agent|in a private purchase|"
+                           r"in the form of (native )?(blockchain )?tokens", re.I),
     "drip": re.compile(r"dividend reinvestment|\bDRIP\b|employee stock purchase|\bESPP\b|401\(k\)|"
                        r"deferred compensation|automatic(ally)? (re)?invest", re.I),
     # only checked on footnotes attached to the trade itself (not the holdings column, where
     # "includes shares acquired through reinvested dividends" describes the total, not this buy)
     "drip_tx": re.compile(r"reinvest\w*\s+(of\s+)?(the\s+)?(cash\s+)?dividends?|dividends?\s+(were\s+|are\s+)?reinvested", re.I),
     "tax": re.compile(r"cover (the )?(applicable )?tax|tax withholding|withholding (tax )?obligation|sell[- ]to[- ]cover|"
-                      r"satisfy (the )?(applicable )?(tax|withholding)|tax liabilit", re.I),
+                      r"satisfy (the )?(applicable )?(tax|withholding)|tax liabilit|withholding tax|cover (the )?(estimated |required )?"
+                      r"(withholding |income )?tax|not a discretionary (trade|sale)|non-?discretionary (sale|trade)", re.I),
     "exercise": re.compile(r"exercise of (vested )?(stock )?options?|options? exercise|same[- ]day (exercise|sale)|"
                            r"cashless exercise", re.I),
     "ipo_any": re.compile(r"initial public offering|\bIPO\b", re.I),
+    # new shares issued to the insider in a capital increase / rights issue, or debt and shareholder
+    # loans converted into stock: a financing of the company, not an open-market view on the stock
+    "recap": re.compile(r"capital increase|increase (in|of) (the )?(share |stock )?capital|aumento di capitale|"
+                        r"rights (offering|issue)|debt[- ](to|for)[- ]equity|"
+                        r"(convert\w*|conversion|reclassif\w*|capitaliz\w*|set[- ]off|offset)[^.]{0,100}"
+                        r"\b(loans?|indebtedness|debt|promissory notes?|advances?)\b|"
+                        r"\b(shareholder|stockholder|related[- ]party|intercompany|bridge) (loans?|advances?)\b[^.]{0,100}"
+                        r"(convert\w*|conversion|reclassif\w*|equity reserve|satisf\w*|exchange)|"
+                        r"in (satisfaction|exchange|consideration) (of|for) (the )?(cancellation|extinguishment|repayment|"
+                        r"settlement)? ?(of )?(the |all )?(outstanding )?(principal|loans?|debt|indebtedness|notes?|advances?)|"
+                        r"satisfaction of (an |the )?(outstanding )?(promissory )?(note|loan|debt|receivables?)|debt exchange agreement|"
+                        r"in exchange for (a |the )?(total |aggregate )?(amount of )?\$?[\d,.]+ (million )?(in|of) (debt|loans?|notes?)", re.I),
+    # shares sold by a lender / margin call / foreclosure on pledged shares: not the insider's decision
+    "forced": re.compile(r"margin call|foreclos\w*|(lender|pledgee|bank)\b[^.]{0,80}\b(sold|sell|sale|exercised|enforce\w*)|"
+                         r"(sold|sale)[^.]{0,80}\b(by|to) the (lender|pledgee)", re.I),
+    # contribution to an exchange fund (swap of stock for fund units): no sale in the market
+    "exchfund": re.compile(r"exchange fund", re.I),
+    # the trade was made by a fund the reporting director / officer manages (VC, PE, hedge fund)
+    "fund_held": re.compile(r"(held|sold|purchased|acquired|owned)( directly| of record| for the accounts? of)? (by|through|of) [^.]{0,160}?"
+                            r"(\b(fund|funds|master fund|managed accounts?)\b|\b[IVX]{1,4}(-[A-Z])?,? (L\.?\s?P\b|LLC|Ltd))|"
+                            r"(acts|serves) as (the )?investment (adviser|advisor|manager)|investment (adviser|advisor|manager) (to|of|for) |"
+                            r"record holder[^.]{0,120}\bL\.?\s?P\b[^.]{0,200}general partner|\bL\.?\s?P\.?,? (is|are) the record holders? of|\bthe (Fund|Funds)\b|investment committee", re.I),
+    "family_vehicle": re.compile(r"wholly[- ]owned by|(owned|controlled) (solely |entirely )?by (Mr|Ms|Mrs|Dr)\.|family", re.I),
 }
 # Securities that are not common equity (preferred stock or units, notes, warrants...): a trade in them
 # says little about how an insider values the common stock, so it stays out of "effective" totals.
-NONEQUITY_RX = re.compile(r"preferred|\bpref\b|debenture|\bnotes?\b|\bbonds?\b|warrants?|\brights?\b|"
+NONEQUITY_RX = re.compile(r"preferred|preference|\bpref\b|debenture|\bnotes?\b|\bbonds?\b|warrants?|\brights?\b|"
                           r"subordinated|senior secured", re.I)
 # Indirect holdings through a company (a sponsor, holding company or fund vehicle) rather than a
 # person, trust or retirement account: shown as a label, still counted.
@@ -335,12 +363,17 @@ PERSONAL_RX = re.compile(r"trust|\bIRA\b|spouse|wife|husband|child|son\b|daughte
                          r"retirement|pension|estate", re.I)
 
 
+B3_RX = re.compile(r"\b[A-Z]{4}(3|4|5|6|11)F?\b")
+
+
 def security_kind(tx, ticker=""):
     title = (_t(tx, "securityTitle/value") or "").strip()
     if not NONEQUITY_RX.search(title) or re.search(r"common|ordinary", title, re.I):
         return None
     # the listed class itself can be preferred (Brazilian PN shares such as "Preferred shares (ITUB4)")
     if ticker and re.search(r"\b" + re.escape(ticker) + r"\d*\b", title, re.I):
+        return None
+    if B3_RX.search(title):            # Brazilian B3 class code (BBDC4, PETR4 ...): the listed class itself
         return None
     return "nonequity"
 
@@ -383,10 +416,10 @@ def via_entity(tx):
 
 
 # Flags that keep a trade out of "effective" purchases / sales
-EFF_BUY_EXCL = {"plan", "offering", "spac", "drip", "fund", "nontraded", "nonequity", "internal", "stale"}
-EFF_SELL_EXCL = {"plan", "exercise", "tax", "offering", "spac", "drip", "fund", "nontraded", "nonequity", "internal", "stale"}
+EFF_BUY_EXCL = {"plan", "offering", "recap", "spac", "drip", "fund", "nontraded", "nonequity", "internal", "stale"}
+EFF_SELL_EXCL = {"plan", "exercise", "tax", "forced", "offering", "spac", "drip", "fund", "nontraded", "nonequity", "internal", "stale"}
 # "inst": effective, but by a fund / company holder -> reported apart from individual insiders
-FLAG_ORDER = ["plan", "exercise", "tax", "offering", "spac", "drip", "fund", "nontraded", "nonequity", "internal",
+FLAG_ORDER = ["plan", "exercise", "tax", "forced", "offering", "recap", "spac", "drip", "fund", "nontraded", "nonequity", "internal",
               "stale", "inst", "affiliate", "small", "late", "fx", "fx_unknown", "ccy_note", "price_error"]
 
 
@@ -503,6 +536,8 @@ def parse_filing(txt, filed=None):
         pe = tx.find("transactionAmounts/transactionPricePerShare")
         ptxt = " ".join(notes.get(e.get("id"), "") for e in pe.iter("footnoteId")) if pe is not None else ""
         ccy = detect_ccy(ptxt, px)
+        if not ccy and not ptxt.strip() and B3_RX.search(_t(tx, "securityTitle/value") or ""):
+            ccy = "BRL"                    # B3-listed class priced in reais with no currency footnote
         if not ccy and ptxt.strip() and any(rx.search(ptxt) for _, rx in CCY_RX) \
                 and not USD_RX.search(ptxt) and not USD_STATED.search(ptxt):
             fl.add("ccy_note")          # foreign currency named, judged USD anyway: anomaly.py asks a human
@@ -531,12 +566,17 @@ def parse_filing(txt, filed=None):
             fl.add("affiliate")
         if owner_ent or via_fund(tx):
             fl.add("inst")
-        if INTERNAL_RX.search(ft):
+        if INTERNAL_RX.search(ft) or (code == "S" and RX["exchfund"].search(ft)):
             fl.add("internal")
+        if (_t(tx, "ownershipNature/directOrIndirectOwnership/value") or "") == "I" and RX["fund_held"].search(ft) and not RX["family_vehicle"].search(ft) \
+                and not PERSONAL_RX.search(_t(tx, "ownershipNature/natureOfOwnership/value") or ""):
+            fl.add("inst")                 # traded by a fund the insider manages, not by the insider personally
         if code == "P":
             if (RX["offering"].search(ft) or (dte in conv_dates and RX["ipo_any"].search(all_text))
                     or (dte, None) in deriv_buy_dates or (dte, round(px, 4)) in deriv_buy_dates):
                 fl.add("offering")
+            if RX["recap"].search(ft):
+                fl.add("recap")
             if RX["drip"].search(ft):
                 fl.add("drip")
             else:
@@ -549,6 +589,8 @@ def parse_filing(txt, filed=None):
                 fl.add("exercise")
             if RX["tax"].search(ft):
                 fl.add("tax")
+            if RX["forced"].search(ft):
+                fl.add("forced")
             if OFFER_S_RX.search(ft):
                 fl.add("offering")
         if filed and dte:
