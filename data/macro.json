@@ -1,35 +1,35 @@
 {
-"updated": "2026-12-04",
+"updated": "2026-12-08",
 "sources": {
 "fomc": {
-"ok": "2026-12-04",
+"ok": "2026-12-08",
 "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
 "n": 11
 },
 "cpi": {
-"ok": "2026-12-04",
+"ok": "2026-12-08",
 "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
 "n": 14
 },
 "jobs": {
-"ok": "2026-12-04",
+"ok": "2026-12-08",
 "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
 "n": 14
 },
 "ppi": {
-"ok": "2026-12-04",
+"ok": "2026-12-08",
 "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
 "n": 14
 },
 "bea": {
-"ok": "2026-12-04",
+"ok": "2026-12-08",
 "url": "https://www.bea.gov/news/schedule/full",
 "n": 10
 },
 "nyse": {
-"ok": "2026-12-04",
+"ok": "2026-12-08",
 "url": "https://www.nyse.com/markets/hours-calendars",
-"n": 27
+"n": 25
 }
 },
 "events": [
@@ -566,12 +566,6 @@
 "src": "nyse"
 },
 {
-"date": "2027-11-26",
-"time": "13:00",
-"kind": "early",
-"src": "nyse"
-},
-{
 "date": "2027-12-03",
 "time": "08:30",
 "kind": "jobs",
@@ -659,12 +653,6 @@
 "time": null,
 "kind": "closed",
 "name": "Thanksgiving Day",
-"src": "nyse"
-},
-{
-"date": "2028-11-24",
-"time": "13:00",
-"kind": "early",
 "src": "nyse"
 },
 {
