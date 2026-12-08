@@ -55,7 +55,9 @@ def rendered_ps(f, path):
             out["rows"].append((code.group(1), shv, pxv))
         return out, "https://www.sec.gov/Archives/" + path + " (raw XML; no rendered page)"
     seg = page[page.find("Table I"):page.find("Table II")]
-    out = {"P": [0.0, 0.0], "S": [0.0, 0.0], "rows": []}
+    # since EDGAR Release 26.4 (Dec 2026) the rendered page rounds prices to 2 decimals ($1.2188 shows as $1.22),
+    # so each rounded row may be off by up to half a cent per share: track that slack per code
+    out = {"P": [0.0, 0.0], "S": [0.0, 0.0], "rows": [], "slack": {"P": 0.0, "S": 0.0}}
     for row in re.findall(r"<tr[^>]*>(.*?)</tr>", seg, re.S):
         cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip()
                  for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
@@ -67,6 +69,9 @@ def rendered_ps(f, path):
         if not sh or px is None: continue
         out[cells[3]][0] += sh; out[cells[3]][1] += sh * px
         out["rows"].append((cells[3], sh, px))
+        pm = re.search(r"\.(\d+)", re.sub(r"\(\d+\)", "", cells[7]))
+        if not pm or len(pm.group(1)) <= 2:
+            out["slack"][cells[3]] += sh * 0.005
     return out, base + f"xslF345X06/{xmls[0]}"
 
 def _v(blk, tag):
@@ -179,8 +184,9 @@ def check_day(f, path, sample, rng):
             r["P"][0] -= sh_unknown["P"]; r["S"][0] -= sh_unknown["S"]
         exp_b = r["P"][1] - x.get("removed_buy", 0); exp_s = r["S"][1] - x.get("removed_sell", 0)
         bad = []
-        if not close(exp_b, x["buy"]): bad.append(f"buy ours={x['buy']} sec={round(exp_b)}")
-        if not close(exp_s, x["sell"]): bad.append(f"sell ours={x['sell']} sec={round(exp_s)}")
+        sl = r.get("slack", {"P": 0.0, "S": 0.0})
+        if not close(exp_b, x["buy"]) and abs(exp_b - x["buy"]) > sl["P"] + 2: bad.append(f"buy ours={x['buy']} sec={round(exp_b)} (rounding slack {round(sl['P'])})")
+        if not close(exp_s, x["sell"]) and abs(exp_s - x["sell"]) > sl["S"] + 2: bad.append(f"sell ours={x['sell']} sec={round(exp_s)} (rounding slack {round(sl['S'])})")
         if not x.get("removed_buy") and not close(r["P"][0], x["buy_sh"]): bad.append(f"buy_sh ours={x['buy_sh']} sec={r['P'][0]}")
         if not x.get("removed_sell") and not close(r["S"][0], x["sell_sh"]): bad.append(f"sell_sh ours={x['sell_sh']} sec={r['S'][0]}")
         if x.get("hold_post") is not None:   # holdings before/after the purchase
