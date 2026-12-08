@@ -117,10 +117,34 @@ class Fetcher:
         return None
 
 
-def daily_index(f, d):
+COMPANY_IDX_RX = re.compile(r"^.{62}(\S.*?)\s+(\d+)\s+(\d{8})\s+(edgar/data/\S+\.txt)\s*$")
+
+def index_text(get, d):
+    """SEC's daily index for d as form.idx-style lines ("<form type>   <path>"), or None if there is none.
+    SEC normally posts form.YYYYMMDD.idx, but on some days (first seen 2026-12-07) it posts only
+    index.YYYYMMDD.json and company.YYYYMMDD.idx, so fall back to those. `get(url)` returns text or None."""
     q = (d.month - 1) // 3 + 1
-    url = f"https://www.sec.gov/Archives/edgar/daily-index/{d.year}/QTR{q}/form.{d:%Y%m%d}.idx"
-    txt = f.get(url)
+    base = f"https://www.sec.gov/Archives/edgar/daily-index/{d.year}/QTR{q}"
+    txt = get(f"{base}/form.{d:%Y%m%d}.idx")
+    if txt:
+        return txt
+    txt = get(f"{base}/index.{d:%Y%m%d}.json")
+    if txt:
+        try:
+            rows = json.loads(txt)
+            return "\n".join(f"{r['formType']}   {r['fileName']}" for r in rows if r.get("formType") and r.get("fileName"))
+        except (ValueError, TypeError, KeyError):
+            pass
+    txt = get(f"{base}/company.{d:%Y%m%d}.idx")
+    if txt:
+        lines = [m.group(1) + "   " + m.group(4) for m in map(COMPANY_IDX_RX.match, txt.splitlines()) if m]
+        if lines:
+            return "\n".join(lines)
+    return None
+
+
+def daily_index(f, d):
+    txt = index_text(f.get, d)
     if not txt:
         return None
     paths = []
@@ -791,8 +815,7 @@ def ticker_map(f):
     return _TICKERS
 
 def index_paths(f, d, form):
-    q = (d.month - 1) // 3 + 1
-    txt = f.get(f"https://www.sec.gov/Archives/edgar/daily-index/{d.year}/QTR{q}/form.{d:%Y%m%d}.idx")
+    txt = index_text(f.get, d)
     if not txt:
         return None
     seen, out = set(), []

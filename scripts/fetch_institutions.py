@@ -93,9 +93,13 @@ def ticker_map(sec):
     return out
 
 def day_filings(sec, d):
-    q = (d.month - 1) // 3 + 1
-    try: txt = sec.get(f"https://www.sec.gov/Archives/edgar/daily-index/{d.year}/QTR{q}/form.{d:%Y%m%d}.idx", tries=2)
-    except RuntimeError: txt = None
+    # form.idx, or index.json / company.idx on days SEC posts only those (see form4_sector.index_text)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from form4_sector import index_text
+    def get(url):
+        try: return sec.get(url, tries=2)
+        except RuntimeError: return None
+    txt = index_text(get, d)
     if txt is None: return None   # holiday, or not out yet (SEC answers 403 for an index that does not exist)
     seen, out = set(), []
     for line in txt.splitlines():
