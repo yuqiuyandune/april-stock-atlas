@@ -9,7 +9,8 @@
    "chg": 105,
    "chg1m": 31,
    "state": "alert",
-   "of2018": 77
+   "of2018": 77,
+   "stale": true
   },
   "ccc": {
    "date": "2026-12-09",
@@ -18,7 +19,8 @@
    "lowDate": "2026-06-15",
    "chg": 305,
    "chg1m": 58,
-   "state": "alert"
+   "state": "alert",
+   "stale": true
   },
   "ig": {
    "date": "2026-12-09",
@@ -27,7 +29,8 @@
    "lowDate": "2026-06-15",
    "chg": 22,
    "chg1m": 4,
-   "state": "watch"
+   "state": "watch",
+   "stale": true
   },
   "curve": {
    "date": "2026-12-09",
@@ -38,7 +41,8 @@
    "d10": 4,
    "dSpread": -18,
    "shape": "bearFlat",
-   "state": "watch"
+   "state": "watch",
+   "stale": true
   },
   "eps": {
    "asof": "2026-11-21",
@@ -49,8 +53,14 @@
    "state": "stale"
   }
  },
- "failed": [],
+ "failed": [
+  "BAMLH0A0HYM2",
+  "BAMLH0A3HYC",
+  "BAMLC0A0CM",
+  "DGS2",
+  "DGS10"
+ ],
  "like2018": 2,
  "counted": 4,
- "generated_utc": "2026-12-11T00:35Z"
+ "generated_utc": "2026-12-11T20:18Z"
 }
