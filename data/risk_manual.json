@@ -1,0 +1,4 @@
+{
+ "_how": "Update every Friday from FactSet Earnings Insight: the % change in the S&P 500 EPS estimate for the quarter being reported next, since that quarter began. asof = the report date. Shown as 'needs update' after 10 days.",
+ "eps": {"asof": "2026-11-21", "quarter": "2026Q4", "chg": 1.4, "src": "FactSet (via Advisor Perspectives, 2026-11-23)"}
+}
