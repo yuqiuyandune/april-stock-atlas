@@ -365,9 +365,87 @@ def body(asof, sigs, buys, sells, vol="", opt="", of=None, ol=None, inst="", inf
     return (f'<main class="home"><section aria-label="Today">{tri(today)}<div class="tiles" id="tiles"></div><p class="tiles-msg" id="tiles-msg" hidden></p></section>'
             f'<div class="grid"><section class="box">{sig_box}</section><div class="side">'
             f'<section class="box">{cal_h}<div id="cal"></div></section></div></div>'
+            + risk_box()
             + (f'<div class="pair">{vol}{opt}</div>' if vol and opt else (vol or opt).replace('<section class="box">', '<section class="box wide">', 1)) + inst.replace('<section class="box">', '<section class="box wide">', 1) +
             f'<section class="box">{ins}</section><section class="box">{earn_h}<div id="earn" class="earn3"></div></section>'
             f'<section>{mods}</section><div id="subscribe">{sub}</div></main>{foot}')
+
+# ------------------------------------------------------------------ the "2018 check" box (data/risk.json, scripts/fetch_risk.py)
+RISK_T = {
+    "zh": {"lbl": "和 2018 年 Q4 对照", "h": "{n}/{m} 项出现 2018 式信号", "h0": "暂时没有 2018 式信号",
+           "p": "2018 年底那轮大跌，是股价、盈利、经济和信用一起转坏。这几项宏观指标用来看这次有没有在重演，按固定规则判断，每天更新。",
+           "st": {"ok": "正常", "watch": "留意", "alert": "像 2018", "stale": "待更新"},
+           "hy": "高收益债利差", "hyV": "{level}bp，比半年低点 +{chg}bp（2018 年 Q4 走阔约 136bp，现在约是那次的 {of2018}%）",
+           "ccc": "CCC 级利差", "cccV": "{level}bp，近 3 个月 {chg:+d}bp，近 1 个月 {chg1m:+d}bp",
+           "ig": "投资级利差", "igV": "{level}bp，比半年低点 +{chg}bp，近 1 个月 {chg1m:+d}bp",
+           "curve": "10 年 - 2 年美债利差", "curveV": "{spread}bp。近 20 个交易日 2 年期 {d2:+d}bp、10 年期 {d10:+d}bp：{shape}",
+           "shape": {"bullFlat": "牛市平坦化，长端下得更快，市场开始交易经济放缓（2018 年底的下一步）", "bearFlat": "熊市平坦化，短端涨得更快，加息预期在升温",
+                     "bullSteep": "牛市陡峭化，短端下行，降息预期在升温", "bearSteep": "熊市陡峭化，长端在上行", "flat": "曲线变化不大"},
+           "eps": "标普 500 盈利预期", "epsV": "{q} 每股盈利预期，季内 {chg:+.1f}%（2018 年 Q4 是 -3.8%），截至 {asof}",
+           "asof": "利差和收益率截至 {d}", "src": "数据：ICE BofA 利差、美国国债收益率（FRED）；盈利预期来自 FactSet，每周更新。只是宏观对照，不构成投资建议。"},
+    "tw": {"lbl": "和 2018 年 Q4 對照", "h": "{n}/{m} 項出現 2018 式訊號", "h0": "暫時沒有 2018 式訊號",
+           "p": "2018 年底那輪大跌，是股價、獲利、經濟和信用一起轉壞。這幾項總經指標用來看這次有沒有在重演，按固定規則判斷，每天更新。",
+           "st": {"ok": "正常", "watch": "留意", "alert": "像 2018", "stale": "待更新"},
+           "hy": "高收益債利差", "hyV": "{level}bp，比半年低點 +{chg}bp（2018 年 Q4 擴大約 136bp，現在約是那次的 {of2018}%）",
+           "ccc": "CCC 級利差", "cccV": "{level}bp，近 3 個月 {chg:+d}bp，近 1 個月 {chg1m:+d}bp",
+           "ig": "投資級利差", "igV": "{level}bp，比半年低點 +{chg}bp，近 1 個月 {chg1m:+d}bp",
+           "curve": "10 年 - 2 年美債利差", "curveV": "{spread}bp。近 20 個交易日 2 年期 {d2:+d}bp、10 年期 {d10:+d}bp：{shape}",
+           "shape": {"bullFlat": "牛市平坦化，長端下得更快，市場開始交易經濟放緩（2018 年底的下一步）", "bearFlat": "熊市平坦化，短端漲得更快，升息預期在升溫",
+                     "bullSteep": "牛市陡峭化，短端下行，降息預期在升溫", "bearSteep": "熊市陡峭化，長端在上行", "flat": "曲線變化不大"},
+           "eps": "標普 500 獲利預期", "epsV": "{q} 每股盈餘預期，季內 {chg:+.1f}%（2018 年 Q4 是 -3.8%），截至 {asof}",
+           "asof": "利差和殖利率截至 {d}", "src": "資料：ICE BofA 利差、美國公債殖利率（FRED）；獲利預期來自 FactSet，每週更新。只是總經對照，不構成投資建議。"},
+    "en": {"lbl": "Against Q4 2018", "h": "{n} of {m} signals look like 2018", "h0": "No 2018-style signals for now",
+           "p": "The late-2018 drop came when prices, earnings, growth and credit turned together. These macro readings show whether that is happening again. Fixed rules, updated daily.",
+           "st": {"ok": "Normal", "watch": "Watch", "alert": "Like 2018", "stale": "Needs update"},
+           "hy": "High-yield spread", "hyV": "{level} bp, +{chg} bp from its 6-month low (Q4 2018 widened about 136 bp; this is about {of2018}% of that)",
+           "ccc": "CCC spread", "cccV": "{level} bp, {chg:+d} bp in 3 months, {chg1m:+d} bp in 1 month",
+           "ig": "Investment-grade spread", "igV": "{level} bp, +{chg} bp from its 6-month low, {chg1m:+d} bp in 1 month",
+           "curve": "10Y minus 2Y Treasury", "curveV": "{spread} bp. Last 20 sessions: 2-year {d2:+d} bp, 10-year {d10:+d} bp: {shape}",
+           "shape": {"bullFlat": "bull flattening, long yields falling faster as the market starts to price a slowdown (the next step in late 2018)",
+                     "bearFlat": "bear flattening, short yields rising faster on rate-hike expectations",
+                     "bullSteep": "bull steepening, short yields falling on rate-cut expectations", "bearSteep": "bear steepening, long yields rising", "flat": "little change"},
+           "eps": "S&P 500 earnings estimate", "epsV": "{q} EPS estimate {chg:+.1f}% this quarter (Q4 2018: -3.8%), as of {asof}",
+           "asof": "Spreads and yields as of {d}", "src": "Data: ICE BofA spreads and Treasury yields (FRED); earnings estimate from FactSet, weekly. A macro comparison, not investment advice."},
+}
+RISK_CSS = """
+.rk{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3fr) auto;gap:6px 16px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.rk b{font-size:14.5px}.rk span{color:var(--muted);font-size:14px;line-height:1.6}
+.rs{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.rs.ok{background:color-mix(in srgb,#0b7a52 14%,transparent);color:#0b7a52}
+.rs.watch{background:color-mix(in srgb,#c98a00 18%,transparent);color:#8a5d00}
+.rs.alert{background:color-mix(in srgb,#c0362c 14%,transparent);color:#c0362c}
+.rs.stale{background:var(--surface-2);color:var(--faint)}
+.rk-f{color:var(--faint);font-size:12.5px;margin:10px 0 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rs.ok{color:#4fd69c}:root:not([data-theme=light]) .rs.watch{color:#f2c14e}:root:not([data-theme=light]) .rs.alert{color:#ff8a80}}
+@media (max-width:640px){.rk{grid-template-columns:minmax(0,1fr) auto}.rk span{grid-column:1/-1;grid-row:2}}
+"""
+
+def risk_box():
+    p = os.path.join(ROOT, "data", "risk.json")
+    if not os.path.exists(p): return ""
+    r = json.load(open(p, encoding="utf-8")); sig = r.get("signals") or {}
+    if not sig: return ""
+    def md(l, iso):
+        a = iso.split("-")
+        if len(a) != 3: return iso
+        return f"{int(a[1])}月{int(a[2])}日" if l != "en" else f"{'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(a[1]) - 1]} {int(a[2])}"
+    def rows(l):
+        t = RISK_T[l]; out = []
+        for k in ("hy", "ccc", "ig", "curve", "eps"):
+            s = sig.get(k)
+            if not s: continue
+            if k == "curve": v = t["curveV"].format(**{**s, "shape": t["shape"][s["shape"]]})
+            elif k == "eps": v = t["epsV"].format(q=s.get("quarter", "").replace("Q", " Q"), chg=s["chg"], asof=md(l, s["asof"]))
+            else: v = t[k + "V"].format(**s)
+            st = "stale" if s.get("stale") else s["state"]
+            out.append(f'<div class="rk"><b>{t[k]}</b><span>{E(v)}</span><em class="rs {st}">{t["st"][st]}</em></div>')
+        return "".join(out)
+    n, m = r.get("like2018", 0), r.get("counted", 0)
+    inner = tri(lambda l: f'<div class="box-h"><div><p class="lbl">{RISK_T[l]["lbl"]}</p>'
+                          f'<h2 class="h2">{RISK_T[l]["h"].format(n=n, m=m) if n else RISK_T[l]["h0"]}</h2></div></div>'
+                          f'<p class="sig-p">{RISK_T[l]["p"]}</p>{rows(l)}'
+                          f'<p class="rk-f">{RISK_T[l]["asof"].format(d=md(l, r.get("date", "")))} · {RISK_T[l]["src"]}</p>')
+    return f'<section class="box">{inner}</section>'
 
 def inst_box(bi):
     if not bi: return ""
@@ -460,7 +538,7 @@ def build(out, days, pages, ba, bc, bv=None, bo=None, bi=None):
 <link rel="canonical" href="{SITE}/"><link rel="alternate" type="application/rss+xml" title="April's Stock Atlas" href="{SITE}/feed.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#131c2a" media="(prefers-color-scheme: dark)">
-<style>{ba.FONTS}{ba.CSS}{HEADER_CSS}{CSS}</style>
+<style>{ba.FONTS}{ba.CSS}{HEADER_CSS}{CSS}{RISK_CSS}</style>
 </head>
 <body>
 {header("home")}

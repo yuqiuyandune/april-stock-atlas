@@ -87,6 +87,12 @@ jobs:
           python3 -I scripts/fetch_institutions.py --ua "$SEC_UA"
           if [ -f work/inst_changed ]; then echo "INST=1" >> "$GITHUB_ENV"; fi
 
+      - name: 2018 check (credit spreads and the yield curve, FRED)
+        continue-on-error: true
+        run: |
+          python3 -I scripts/fetch_risk.py
+          if [ -f work/risk_changed ]; then echo "RISK=1" >> "$GITHUB_ENV"; fi
+
       - name: Consistency check (all stored days)
         run: python3 -I scripts/check_data.py | tee -a work/check.txt
 
@@ -103,14 +109,14 @@ jobs:
           fi
 
       - name: Build site
-        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.OPT == '1' || env.INST == '1' || inputs.deploy
+        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.OPT == '1' || env.INST == '1' || env.RISK == '1' || inputs.deploy
         run: |
           python3 -I scripts/build_stack.py
           python3 -I scripts/build_stack.py energy
           python3 -I scripts/build_site.py data/days site/index.html public
 
       - name: Deploy to Cloudflare Pages
-        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.OPT == '1' || env.INST == '1' || inputs.deploy
+        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.OPT == '1' || env.INST == '1' || env.RISK == '1' || inputs.deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -119,17 +125,18 @@ jobs:
           grep -q "Deployment complete" work/deploy.txt
 
       - name: Commit new data
-        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.OPT == '1' || env.INST == '1'
+        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.OPT == '1' || env.INST == '1' || env.RISK == '1'
         run: |
           git config user.name "insider-flow-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/days data/macro.json data/volume.json data/recaps data/options.json data/options_hist.json data/stakes.json data/funds.json data/cusip_tickers.json
+          git add data/days data/macro.json data/volume.json data/recaps data/options.json data/options_hist.json data/stakes.json data/funds.json data/cusip_tickers.json $(ls data/risk.json 2>/dev/null)
           parts=""
           [ -n "$ADDED" ] && parts="Add Form 4 data: $ADDED"
           [ "$MACRO" = "1" ] && parts="${parts:+$parts; }update macro calendar"
           [ "$VOL" = "1" ] && parts="${parts:+$parts; }update price and volume"
           [ "$OPT" = "1" ] && parts="${parts:+$parts; }update options"
           [ "$INST" = "1" ] && parts="${parts:+$parts; }update institutional holdings"
+          [ "$RISK" = "1" ] && parts="${parts:+$parts; }update 2018 check"
           msg="$parts"
           git commit -m "$msg"
           # the build step rewrites tracked files (e.g. stack/data.json); keep only the data commit
