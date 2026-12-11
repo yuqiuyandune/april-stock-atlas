@@ -1,33 +1,33 @@
 {
-"updated": "2026-12-08",
+"updated": "2026-12-11",
 "sources": {
 "fomc": {
-"ok": "2026-12-08",
+"ok": "2026-12-11",
 "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
 "n": 11
 },
 "cpi": {
-"ok": "2026-12-08",
+"ok": "2026-12-11",
 "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
 "n": 14
 },
 "jobs": {
-"ok": "2026-12-08",
+"ok": "2026-12-11",
 "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
 "n": 14
 },
 "ppi": {
-"ok": "2026-12-08",
+"ok": "2026-12-11",
 "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
 "n": 14
 },
 "bea": {
-"ok": "2026-12-08",
+"ok": "2026-12-11",
 "url": "https://www.bea.gov/news/schedule/full",
 "n": 10
 },
 "nyse": {
-"ok": "2026-12-08",
+"ok": "2026-12-11",
 "url": "https://www.nyse.com/markets/hours-calendars",
 "n": 25
 }
@@ -304,7 +304,7 @@
 "time": "14:00",
 "kind": "fomc",
 "start": "2027-03-16",
-"sep": false,
+"sep": true,
 "src": "fomc"
 },
 {
@@ -383,7 +383,7 @@
 "time": "14:00",
 "kind": "fomc",
 "start": "2027-06-08",
-"sep": false,
+"sep": true,
 "src": "fomc"
 },
 {
@@ -497,7 +497,7 @@
 "time": "14:00",
 "kind": "fomc",
 "start": "2027-09-14",
-"sep": false,
+"sep": true,
 "src": "fomc"
 },
 {
@@ -555,7 +555,7 @@
 "time": "14:00",
 "kind": "fomc",
 "start": "2027-11-16",
-"sep": false,
+"sep": true,
 "src": "fomc"
 },
 {

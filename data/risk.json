@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-09",
+ "signals": {
+  "hy": {
+   "date": "2026-12-09",
+   "level": 365,
+   "low": 260,
+   "lowDate": "2026-08-28",
+   "chg": 105,
+   "chg1m": 31,
+   "state": "alert",
+   "of2018": 77
+  },
+  "ccc": {
+   "date": "2026-12-09",
+   "level": 1369,
+   "low": 937,
+   "lowDate": "2026-06-15",
+   "chg": 305,
+   "chg1m": 58,
+   "state": "alert"
+  },
+  "ig": {
+   "date": "2026-12-09",
+   "level": 95,
+   "low": 73,
+   "lowDate": "2026-06-15",
+   "chg": 22,
+   "chg1m": 4,
+   "state": "watch"
+  },
+  "curve": {
+   "date": "2026-12-09",
+   "y2": 4.78,
+   "y10": 4.92,
+   "spread": 14,
+   "d2": 22,
+   "d10": 4,
+   "dSpread": -18,
+   "shape": "bearFlat",
+   "state": "watch"
+  },
+  "eps": {
+   "asof": "2026-11-21",
+   "quarter": "2026Q4",
+   "chg": 1.4,
+   "src": "FactSet (via Advisor Perspectives, 2026-11-23)",
+   "stale": true,
+   "state": "stale"
+  }
+ },
+ "failed": [],
+ "like2018": 2,
+ "counted": 4,
+ "generated_utc": "2026-12-11T00:35Z"
+}
