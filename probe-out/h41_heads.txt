@@ -1,0 +1,52 @@
+== H41_H41.xsd
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<xs:schema
+  targetNamespace="http://www.federalreserve.gov/structure/compact/H41_H41"
+  elementFormDefault="qualified"
+  attributeFormDefault="unqualified" xmlns="http://www.federalreserve.gov/structure/compact/H41_H41" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:frb="http://www.federalreserve.gov/structure/compact/common">
+ <xs:import
+    namespace="http://www.federalreserve.gov/structure/compact/common"
+    schemaLocation="frb_common.xsd" />
+ <xs:element
+    name="Series"
+    type="SeriesType"
+== H41_data.xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<message:MessageGroup xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common" xmlns:frb="http://www.federalreserve.gov/structure/compact/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message SDMXMessage.xsd http://www.federalreserve.gov/structure/compact/common frb_common.xsd">
+  <message:Header xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message">
+    <message:ID>H41</message:ID>
+    <message:Test>false</message:Test>
+    <message:Name>Factors Affecting Reserve Balances (H.4.1)</message:Name>
+    <message:Prepared>2026-12-10T13:26:09Z</message:Prepared>
+    <message:Sender id="FRB">
+      <message:Name>Federal Reserve Board</message:Name>
+      <message:Contact>
+        <message:Name>Elizabeth Klee</message:Name>
+        <message:Telephone>202-721-4501</message:Telephone>
+== H41_struct.xml
+﻿<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:structure="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common" xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"
+  xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message SDMXMessage.xsd">
+  <message:Header>
+    <message:ID>H41</message:ID>
+    <message:Test />
+    <message:Name>Factors Affecting Reserve Balances (H.4.1)</message:Name>
+    <message:Prepared>2019-04-01T12:00:00Z</message:Prepared>
+    <message:Sender
+      id="FRB">
+      <message:Contact>
+        <message:Name>Jeffrey.H.Huther</message:Name>
+== frb_common.xsd
+<?xml version="1.0"?>
+<!DOCTYPE xs:schema>
+<xs:schema xmlns="http://www.federalreserve.gov/structure/compact/common" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message" xmlns:compact="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/compact" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common" targetNamespace="http://www.federalreserve.gov/structure/compact/common" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:import namespace="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message" schemaLocation="SDMXMessage.xsd"/>
+  <xs:import namespace="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/compact" schemaLocation="SDMXCompactData.xsd"/>
+  <xs:import namespace="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common" schemaLocation="SDMXCommon.xsd"/>
+  <xs:element name="DataSet" type="DataSetType" substitutionGroup="compact:DataSet"/>
+  <xs:complexType name="DataSetType">
+    <xs:complexContent>
+      <xs:extension base="compact:DataSetType">
+        <xs:sequence>
+          <xs:element name="Annotations" type="common:AnnotationsType" minOccurs="0"/>
