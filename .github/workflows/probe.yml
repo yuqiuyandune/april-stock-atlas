@@ -1,0 +1,29 @@
+name: probe
+on:
+  push:
+    branches: [liq-probe]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out; cd out
+          UA="Mozilla/5.0 (compatible; april-stock-atlas daily data)"
+          get(){ n=$1; u=$2; code=$(curl -sS -m 40 -A "$UA" -L -o "$n" -w '%{http_code}' "$u" || echo ERR); echo "$n $code $(wc -c < $n 2>/dev/null)"; }
+          get sofr.json "https://markets.newyorkfed.org/api/rates/secured/sofr/last/10.json"
+          get effr.json "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json"
+          get rrp.json "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/5.json"
+          get repo.json "https://markets.newyorkfed.org/api/rp/repo/all/results/last/5.json"
+          get tsy.json "https://markets.newyorkfed.org/api/tsy/purchases/results/summary/last/10.json"
+          get soma.json "https://markets.newyorkfed.org/api/soma/summary.json"
+          get opdet.html "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details"
+          get tga.json "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?sort=-record_date&page%5Bsize%5D=12"
+          get h41.zip "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip"
+          get h41cur.htm "https://www.federalreserve.gov/releases/h41/current/default.htm"
+          get h41cur2.htm "https://www.federalreserve.gov/releases/h41/current/h41.htm"
+          get fredcsv.csv "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL"
+          get fredtxt.txt "https://fred.stlouisfed.org/data/WALCL.txt"
+          get fredapi.json "https://api.stlouisfed.org/fred/series/observations?series_id=WALCL&file_type=json"
+          ls -la; unzip -l h41.zip | head -20 || true
+      - uses: actions/upload-artifact@v4
+        with: {name: probe, path: out}
