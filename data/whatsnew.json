@@ -23,5 +23,10 @@
   "date": "2026-11-27",
   "zh": "网站新增机构持仓（13F 和 13D）、宏观日历和每日盘后复盘，首页改成「今日信号」，所有页面用同一条导航",
   "en": "the site now has institutional holdings (13F and 13D), a macro calendar and a daily market recap; the homepage shows today's signals and every page shares one navigation bar"
+ },
+ {
+  "date": "2026-12-12",
+  "zh": "首页新增「美元流动性」：净流动性估算（美联储总资产 − 财政部账户 − 逆回购），以及 RMP、TGA、回购利率、常设回购和信用利差，市场页附走势图",
+  "en": "new on the homepage: dollar liquidity, a net-liquidity estimate (Fed assets − Treasury account − reverse repo) with RMP, the TGA, repo rates, standing repo use and credit spreads; charts on the Markets page"
  }
 ]
