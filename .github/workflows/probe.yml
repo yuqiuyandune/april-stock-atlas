@@ -28,7 +28,7 @@ jobs:
           get fredtxt.txt "https://fred.stlouisfed.org/data/WALCL.txt"
           get fredapi.json "https://api.stlouisfed.org/fred/series/observations?series_id=WALCL&file_type=json"
           ls -la; mkdir h41; cd h41; unzip -q ../h41.zip; ls -la; for f in *; do echo "== $f"; head -c 3000 "$f" | head -12; done > ../h41_heads.txt; cd ..
-          rm -rf h41 h41.zip h41cur2.htm
+          rm -rf h41 h41cur2.htm
           cd ..; rm -rf probe-out; mv out probe-out
           git config user.name probe; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add probe-out; git commit -qm "probe output"; git push -q origin HEAD:liq-probe
