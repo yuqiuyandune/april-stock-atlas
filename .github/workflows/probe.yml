@@ -9,26 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
       - run: |
-          mkdir out; cd out
-          UA="Mozilla/5.0 (compatible; april-stock-atlas daily data)"
-          get(){ n=$1; u=$2; code=$(curl -sS -m 40 -A "$UA" -L -o "$n" -w '%{http_code}' "$u" || echo ERR); echo "$n $code $(wc -c < $n 2>/dev/null)"; }
-          get sofr.json "https://markets.newyorkfed.org/api/rates/secured/sofr/last/10.json"
-          get effr.json "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json"
-          get rrp.json "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/5.json"
-          get repo.json "https://markets.newyorkfed.org/api/rp/repo/all/results/last/5.json"
-          get tsy.json "https://markets.newyorkfed.org/api/tsy/purchases/results/summary/last/10.json"
-          get soma.json "https://markets.newyorkfed.org/api/soma/summary.json"
-          get opdet.html "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details"
-          get tga.json "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?sort=-record_date&page%5Bsize%5D=12"
-          get h41.zip "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip"
-          get h41cur.htm "https://www.federalreserve.gov/releases/h41/current/default.htm"
-          get h41cur2.htm "https://www.federalreserve.gov/releases/h41/current/h41.htm"
-          get fredcsv.csv "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL"
-          get fredtxt.txt "https://fred.stlouisfed.org/data/WALCL.txt"
-          get fredapi.json "https://api.stlouisfed.org/fred/series/observations?series_id=WALCL&file_type=json"
-          ls -la; mkdir h41; cd h41; unzip -q ../h41.zip; ls -la; for f in *; do echo "== $f"; head -c 3000 "$f" | head -12; done > ../h41_heads.txt; cd ..
-          rm -rf h41 h41cur2.htm; mv h41.zip h41.pkg
-          cd ..; rm -rf probe-out; mv out probe-out
+          python3 -I scripts/fetch_liquidity.py
           git config user.name probe; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe-out; git commit -qm "probe output"; git push -q origin HEAD:liq-probe
+          git add -f data/liquidity.json; git commit -qm "probe: live liquidity.json"; git push -q origin HEAD:liq-probe
