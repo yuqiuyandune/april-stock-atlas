@@ -363,7 +363,6 @@ def body(asof, sigs, buys, sells, vol="", opt="", of=None, ol=None, inst="", inf
     return (f'<main class="home"><section aria-label="Today">{tri(today)}<div class="tiles" id="tiles"></div><p class="tiles-msg" id="tiles-msg" hidden></p></section>'
             + board_box() +
             f'<section class="box">{cal_h}<div id="cal" class="cal2"></div></section>'
-            + risk_box()
             + (f'<div class="pair">{vol}{opt}</div>' if vol and opt else (vol or opt).replace('<section class="box">', '<section class="box wide">', 1)) + inst.replace('<section class="box">', '<section class="box wide">', 1) +
             f'<section class="box">{earn_h}<div id="earn" class="earn3"></div></section>'
             f'<section>{mods}</section><div id="subscribe">{sub}</div></main>{foot}')

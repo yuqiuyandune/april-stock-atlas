@@ -87,12 +87,6 @@ jobs:
           python3 -I scripts/fetch_institutions.py --ua "$SEC_UA"
           if [ -f work/inst_changed ]; then echo "INST=1" >> "$GITHUB_ENV"; fi
 
-      - name: 2018 check (credit spreads and the yield curve, FRED)
-        continue-on-error: true
-        run: |
-          python3 -I scripts/fetch_risk.py
-          if [ -f work/risk_changed ]; then echo "RISK=1" >> "$GITHUB_ENV"; fi
-
       - name: Consistency check (all stored days)
         run: python3 -I scripts/check_data.py | tee -a work/check.txt
 
