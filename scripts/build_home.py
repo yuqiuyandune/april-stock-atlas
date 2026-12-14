@@ -253,6 +253,7 @@ CSS = """
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .up{color:#4fd69c}:root:not([data-theme=light]) .dn{color:#ff8a80}}
 .today{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .today h1{margin:0;font:700 clamp(26px,3.4vw,34px)/1.15 var(--display)}
+.pill[hidden]{display:none}
 .pill{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;line-height:1.4}
 .pill.mk{background:color-mix(in srgb,var(--t2) 16%,transparent);color:var(--ink)}
 .asof{color:var(--muted);font-size:13.5px}
@@ -282,6 +283,7 @@ CSS = """
 .ev .m{font-size:11.5px;color:var(--muted)}.ev .d{font-size:18px;font-weight:700}
 .ev b{display:block;font-size:14.5px;line-height:1.45}.ev small{font-size:13px;color:var(--muted)}
 .box.wide .vsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.cal2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 .earn3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
 .er{display:block;padding:11px 0;border-top:1px solid var(--line);margin-top:8px;color:var(--ink);text-decoration:none}
 .er small{font-size:12.5px;color:var(--faint)}.er small b{color:var(--ink)}
@@ -310,7 +312,7 @@ a.mod:hover{border-color:var(--accent)}
 .chip.tag.up{color:#0b7a52}.chip.tag.dn{color:#c0362c}
 .vsum{margin:8px 0 0;padding:0;list-style:none}.vsum li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
 .empty{color:var(--muted);font-size:14px;padding:12px 0;border-top:1px solid var(--line)}
-@media (max-width:900px){.box.wide .vsum{grid-template-columns:1fr}.earn3{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media (max-width:900px){.cal2{grid-template-columns:1fr}.box.wide .vsum{grid-template-columns:1fr}.earn3{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media (max-width:700px){.tiles{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.tiles::-webkit-scrollbar{display:none}.tile{flex:0 0 136px}}
 @media (max-width:560px){.box{padding:16px}.sig{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.tk{grid-column:1/-1;justify-self:start;padding:3px 10px;font-size:13px}.home{gap:18px;padding-top:18px}}
 """
@@ -345,13 +347,9 @@ def body(asof, sigs, buys, sells, vol="", opt="", of=None, ol=None, inst="", inf
         a = asof.split("-")
         ad = (f"{int(a[1])}月{int(a[2])}日" if l != "en" else f"{'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(a[1]) - 1]} {int(a[2])}") if len(a) == 3 else asof
         return (f'<div class="today"><h1 class="td-date">&nbsp;</h1><span class="pill mk td-mk" hidden></span>'
-                f'<span class="asof">{t["asof"].format(a=ad)}<span class="td-mkasof"></span></span></div>')
-    sig_box = tri(lambda l: f'<div class="box-h"><div><p class="lbl">{T[l]["sigL"]}</p><h2 class="h2">{T[l]["sigH"]}</h2></div><a href="/insider/">{T[l]["sigAll"]}</a></div>'
-                            f'<p class="sig-p">{T[l]["sigP"]}</p>{sig_html(l, sigs, of, ol, inf)}')
+                f'<span class="asof"><span class="td-mkasof"></span></span></div>')
     cal_h = tri(lambda l: f'<div class="box-h"><h2 class="lbl">{T[l]["calL"]}</h2><a href="/calendar/">{T[l]["calAll"]}</a></div>')
     earn_h = tri(lambda l: f'<div class="box-h"><h2 class="lbl">{T[l]["earnL"]}</h2><a href="/earnings/">{T[l]["earnAll"]}</a></div>')
-    ins = tri(lambda l: f'<div class="box-h"><div><p class="lbl">{T[l]["insL"]}</p><h2 class="h2">{T[l]["insH"]}</h2></div><a href="/insider/">{T[l]["sigAll"]}</a></div>'
-                        f'<div class="two"><div><div class="lh up">{T[l]["buy"]}</div>{list_html(buys, "up")}</div><div><div class="lh dn">{T[l]["sell"]}</div>{list_html(sells, "dn")}</div></div>')
     idx = {"zh": (1, 2), "tw": (3, 4), "en": (5, 6)}
     mods = tri(lambda l: f'<h2 class="lbl">{T[l]["expL"]}</h2><div class="mods">' + "".join(
         (f'<a class="mod" href="{m[0]}"><b>{m[idx[l][0]]}</b><span>{m[idx[l][1]]}</span></a>' if m[0]
@@ -363,12 +361,18 @@ def body(asof, sigs, buys, sells, vol="", opt="", of=None, ol=None, inst="", inf
                         + (f'<label class="dly"><input type="checkbox" name="tag" value="daily"> {T[l]["daily"]}</label>' if DAILY_OPTIN else "") + '</form></section>')
     foot = tri(lambda l: f'<footer class="foot"><span>April\'s Stock Atlas · {T[l]["foot"]}</span><span>{T[l]["src"]}</span></footer>')
     return (f'<main class="home"><section aria-label="Today">{tri(today)}<div class="tiles" id="tiles"></div><p class="tiles-msg" id="tiles-msg" hidden></p></section>'
-            f'<div class="grid"><section class="box">{sig_box}</section><div class="side">'
-            f'<section class="box">{cal_h}<div id="cal"></div></section></div></div>'
+            + board_box() +
+            f'<section class="box">{cal_h}<div id="cal" class="cal2"></div></section>'
             + risk_box()
             + (f'<div class="pair">{vol}{opt}</div>' if vol and opt else (vol or opt).replace('<section class="box">', '<section class="box wide">', 1)) + inst.replace('<section class="box">', '<section class="box wide">', 1) +
-            f'<section class="box">{ins}</section><section class="box">{earn_h}<div id="earn" class="earn3"></div></section>'
+            f'<section class="box">{earn_h}<div id="earn" class="earn3"></div></section>'
             f'<section>{mods}</section><div id="subscribe">{sub}</div></main>{foot}')
+
+# ------------------------------------------------------------------ the daily sector trend board (scripts/build_board.py, data/board/latest.json)
+import importlib.util as _ilu
+_bs = _ilu.spec_from_file_location("build_board", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_board.py"))
+BOARD = _ilu.module_from_spec(_bs); _bs.loader.exec_module(BOARD)
+def board_box(): return BOARD.box(E, tri)
 
 # ------------------------------------------------------------------ the "2018 check" box (data/risk.json, scripts/fetch_risk.py)
 RISK_T = {
@@ -497,7 +501,7 @@ function render(l){l=l||"zh";var t=T[l];
  if(!VT.length){tb.innerHTML="";tm.hidden=false;tm.textContent=t.noData}
  else{tm.hidden=true;tb.innerHTML=VT.map(function(x){var cl=x.chg>=0?"up":"dn";
    return '<a class="tile" href="/market/volume/"><div class="n">'+esc(x.n[l])+' · '+esc(x.t)+'</div><div class="v num">'+x.close.toFixed(2)+'</div><div class="c num '+cl+'">'+(x.chg>=0?"▲ ":"▼ ")+Math.abs(x.chg).toFixed(2)+'% <span>'+t.d1+'</span></div></a>'}).join("");
-  document.querySelectorAll(".td-mkasof").forEach(function(x){x.textContent=" · "+f(t.mkAsof,{a:md(l,VD)})})}
+  document.querySelectorAll(".td-mkasof").forEach(function(x){x.textContent=f(t.mkAsof,{a:md(l,VD)})})}
  var eb=document.getElementById("earn");
  if(EIDX){eb.innerHTML=EIDX.companies.slice().sort(function(a,b){return a.latestDate<b.latestDate?1:-1}).slice(0,3).map(function(c){var q=c.latest||"";
    return '<a class="er" href="/earnings/#'+encodeURIComponent(c.t)+'"><small><b>'+esc(c.t)+'</b> · '+esc(l==="en"?c.en:c.n)+' · '+esc(q.replace(/(\d{4})Q(\d)/,"$1 Q$2"))+'</small><span>'+esc(l==="en"?(c.en+" "+q.replace(/(\d{4})Q(\d)/,"Q$2 $1")+" earnings review"):c.headline)+'</span></a>'}).join("")}
@@ -538,7 +542,7 @@ def build(out, days, pages, ba, bc, bv=None, bo=None, bi=None):
 <link rel="canonical" href="{SITE}/"><link rel="alternate" type="application/rss+xml" title="April's Stock Atlas" href="{SITE}/feed.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#131c2a" media="(prefers-color-scheme: dark)">
-<style>{ba.FONTS}{ba.CSS}{HEADER_CSS}{CSS}{RISK_CSS}</style>
+<style>{ba.FONTS}{ba.CSS}{HEADER_CSS}{CSS}{RISK_CSS}{BOARD.CSS}</style>
 </head>
 <body>
 {header("home")}
