@@ -9,6 +9,10 @@ then committed here; .github/workflows/board.yml rebuilds and deploys the site o
    "levels":[{ticker,name,buyLo,buyHi,stop,trimLo,trimHi,onBuy,onStop,onTrim}] (optional; buyLo/buyHi null = not buying)}
 Optional per level: grade A/B/C and gradeWhy (one Chinese sentence); when missing they are computed here from rows by the same rule:
   C = below the 200-day, OBV falling, U/D < 0.9; A = above a rising 200-day, OBV not falling, U/D >= 1; otherwise B.
+Priority (optional priority 1/2/3, priorityWhy, rr, role, priorityOverride, overrideWhy; computed here when missing):
+  only levels with a buy zone and grade not C; rr = (trimLo - buy-zone mid) / (mid - stop); 1 = A and rr >= 2, or B and rr >= 3 and a
+  defensive sector or in trend; 2 = rr >= 2; 3 = the rest. priorityOverride (April's own) wins. Of several in the buy zone only the
+  highest priority is "today's action", the others are backups; stops and trims are always actions.
 Levels against the close: close < stop = stop hit; close >= trimLo = in the trim zone; buyLo <= close <= buyHi = in the buy zone.
 Values of state / direction / obv / group / light are the fixed Chinese words of the rules below; they are translated here.
 The notes are April's personal learning record, shown with a "not investment advice" line.
@@ -45,7 +49,7 @@ LIGHT_T = {"红": ("红灯", "紅燈", "red"), "黄": ("黄灯", "黃燈", "ambe
 STC = {"趋势": "ok", "箱体": "warn", "反弹": "bad", "进攻": "ok", "震荡": "warn", "防守": "bad"}
 
 T = {
-    "zh": {"gr": "等级：A 触发低吸可正常仓位；B 只用半仓、等确认；C 不做低吸，只看止损和站回价。", "grW": {"above": "200 日线上", "below": "200 日线下", "up": "且向上", "nup": "但没向上", "obvD": "OBV 下降", "obvN": "OBV 不降"}, "lv": "关键价位：到了就按计划做", "lvP": "按最新收盘对照：跌破止损、到减仓区、进入低吸区的排在最前。", "lvTh": ["代码", "现在", "收盘", "低吸区", "止损", "减仓区"], "lvS": {"stop": "跌破止损", "trim": "到减仓区", "buy": "进入低吸区", "": "未触发"}, "noBuy": "不买", "plan": "计划",
+    "zh": {"pri": "优先级：计划是 April 自己定的，不是每个都要买；几个同时进入低吸区时，只做优先级最高的那个，其余是备选。", "pL": "优先级", "rr": "盈亏比", "mine": "April 自己设的", "role": {"act": "今天的动作", "alt": "备选"}, "gr": "等级：A 触发低吸可正常仓位；B 只用半仓、等确认；C 不做低吸，只看止损和站回价。", "grW": {"above": "200 日线上", "below": "200 日线下", "up": "且向上", "nup": "但没向上", "obvD": "OBV 下降", "obvN": "OBV 不降"}, "lv": "关键价位：到了就按计划做", "lvP": "按最新收盘对照：跌破止损、到减仓区、进入低吸区的排在最前。", "lvTh": ["代码", "现在", "收盘", "低吸区", "止损", "减仓区"], "lvS": {"stop": "跌破止损", "trim": "到减仓区", "buy": "进入低吸区", "": "未触发"}, "noBuy": "不买", "plan": "计划",
            "lbl": "每日板块趋势看板", "h": "大盘{m}，{n} 个指数和板块里：趋势 {a}、箱体 {b}、反弹 {c}",
            "sell": "卖方主导（OBV 下降、上涨量不到下跌量的 0.8 倍）的有 {s} 个。", "asof": "数据日期 {d}",
            "mk": "大盘（SPY 周线）", "spy": "SPY 周收盘", "ma5": "5 周线", "vs5": "离 5 周线", "turn": "本周拐头价",
@@ -59,7 +63,7 @@ T = {
                  "板块：高出 200 日线 3% 以上且 200 日线向上是趋势；低于 200 日线 3% 以上是反弹；中间是箱体。均线都用 SMA，看收盘价。",
                  "红绿灯：10 年期美债 1 个月升 0.25 个百分点以上为红；美元指数 1 个月涨 2% 以上为红；两个比值低于自己 50 日均线 1% 以上为红，高出 1% 以上为绿。"],
            "only": ""},
-    "tw": {"gr": "等級：A 觸發低吸可正常部位；B 只用半倉、等確認；C 不做低吸，只看停損和站回價。", "grW": {"above": "200 日線上", "below": "200 日線下", "up": "且向上", "nup": "但沒向上", "obvD": "OBV 下降", "obvN": "OBV 不降"}, "lv": "關鍵價位：到了就按計畫做", "lvP": "按最新收盤對照：跌破停損、到減碼區、進入低吸區的排在最前。", "lvTh": ["代碼", "現在", "收盤", "低吸區", "停損", "減碼區"], "lvS": {"stop": "跌破停損", "trim": "到減碼區", "buy": "進入低吸區", "": "未觸發"}, "noBuy": "不買", "plan": "計畫",
+    "tw": {"pri": "優先級：計畫是 April 自己定的，不是每個都要買；幾個同時進入低吸區時，只做優先級最高的那個，其餘是備選。", "pL": "優先級", "rr": "盈虧比", "mine": "April 自己設的", "role": {"act": "今天的動作", "alt": "備選"}, "gr": "等級：A 觸發低吸可正常部位；B 只用半倉、等確認；C 不做低吸，只看停損和站回價。", "grW": {"above": "200 日線上", "below": "200 日線下", "up": "且向上", "nup": "但沒向上", "obvD": "OBV 下降", "obvN": "OBV 不降"}, "lv": "關鍵價位：到了就按計畫做", "lvP": "按最新收盤對照：跌破停損、到減碼區、進入低吸區的排在最前。", "lvTh": ["代碼", "現在", "收盤", "低吸區", "停損", "減碼區"], "lvS": {"stop": "跌破停損", "trim": "到減碼區", "buy": "進入低吸區", "": "未觸發"}, "noBuy": "不買", "plan": "計畫",
            "lbl": "每日板塊趨勢看板", "h": "大盤{m}，{n} 個指數和板塊裡：趨勢 {a}、箱體 {b}、反彈 {c}",
            "sell": "賣方主導（OBV 下降、上漲量不到下跌量的 0.8 倍）的有 {s} 個。", "asof": "資料日期 {d}",
            "mk": "大盤（SPY 週線）", "spy": "SPY 週收盤", "ma5": "5 週線", "vs5": "離 5 週線", "turn": "本週拐頭價",
@@ -73,7 +77,7 @@ T = {
                  "板塊：高出 200 日線 3% 以上且 200 日線向上是趨勢；低於 200 日線 3% 以上是反彈；中間是箱體。均線都用 SMA，看收盤價。",
                  "紅綠燈：10 年期美債 1 個月升 0.25 個百分點以上為紅；美元指數 1 個月漲 2% 以上為紅；兩個比值低於自己 50 日均線 1% 以上為紅，高出 1% 以上為綠。"],
            "only": ""},
-    "en": {"gr": "Grades: A, a buy-zone trigger can take a normal position; B, half size and wait for confirmation; C, no dip buying, only the stop and the reclaim price matter.", "grW": {"above": "above the 200-day", "below": "below the 200-day", "up": "and rising", "nup": "but not rising", "obvD": "OBV falling", "obvN": "OBV not falling"}, "lv": "Key levels: act on the plan when price gets there", "lvP": "Checked against the latest close: stop hit, trim zone and buy zone come first.", "lvTh": ["Ticker", "Now", "Close", "Buy zone", "Stop", "Trim zone"], "lvS": {"stop": "Stop hit", "trim": "Trim zone", "buy": "Buy zone", "": "No trigger"}, "noBuy": "not buying", "plan": "Plan",
+    "en": {"pri": "Priority: these are April's own plans, not a list to buy. When several reach their buy zones together, only the top priority is acted on; the rest are backups.", "pL": "Priority", "rr": "reward/risk", "mine": "set by April", "role": {"act": "Today's action", "alt": "Backup"}, "gr": "Grades: A, a buy-zone trigger can take a normal position; B, half size and wait for confirmation; C, no dip buying, only the stop and the reclaim price matter.", "grW": {"above": "above the 200-day", "below": "below the 200-day", "up": "and rising", "nup": "but not rising", "obvD": "OBV falling", "obvN": "OBV not falling"}, "lv": "Key levels: act on the plan when price gets there", "lvP": "Checked against the latest close: stop hit, trim zone and buy zone come first.", "lvTh": ["Ticker", "Now", "Close", "Buy zone", "Stop", "Trim zone"], "lvS": {"stop": "Stop hit", "trim": "Trim zone", "buy": "Buy zone", "": "No trigger"}, "noBuy": "not buying", "plan": "Plan",
            "lbl": "Daily sector trend board", "h": "Market: {m}. Of {n} indexes and sectors: {a} trend, {b} range, {c} rebound",
            "sell": "{s} are seller-led (OBV falling, up-day volume under 0.8x down-day volume).", "asof": "Data as of {d}",
            "mk": "Market (SPY, weekly)", "spy": "SPY weekly close", "ma5": "5-week SMA", "vs5": "From the 5-week SMA", "turn": "Turn-up price this week",
@@ -129,6 +133,8 @@ CSS = """
 .bd-lv details{margin:0}.bd-lv details summary{font-weight:400;font-size:12.5px}
 .bd-gr{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:6px;font-size:12px;font-weight:800;color:#fff;margin-right:2px}
 .bd-gr.gA{background:#0b7a52}.bd-gr.gB{background:#d99a1e}.bd-gr.gC{background:#c0362c}
+.bd-p{display:inline-block;font-size:11.5px;font-weight:800;border:1.5px solid var(--line);border-radius:6px;padding:0 5px;line-height:17px;margin-right:2px;color:var(--muted)}.bd-p.p1{border-color:var(--accent);color:var(--accent)}
+.bd-tag.role.act{background:var(--accent);color:#fff}.bd-tag.role.alt{background:var(--surface);border:1px solid var(--line);color:var(--muted)}.bd-meta{color:var(--ink)}
 .bd details{font-size:13.5px;color:var(--muted)}.bd details summary{cursor:pointer;font-weight:600}.bd details p{margin:6px 0;line-height:1.6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bd .ok{color:#4fd69c}:root:not([data-theme=light]) .bd .bad{color:#ff8a80}:root:not([data-theme=light]) .bd .warn{color:#f0c060}}
 @media (max-width:760px){.bd-top{grid-template-columns:1fr}.bd-row,.bd-ax{grid-template-columns:7.2em minmax(0,1fr) 3.6em}.bd-row .nm em{display:none}.bd-lv .lv-n{display:none}.bd-ax .t span.o{display:none}.bd-big{font-size:32px}}
@@ -252,7 +258,23 @@ def box(E, tri):
         return g, r
     rank = {"stop": 0, "trim": 1, "buy": 2, "": 3}
     lv = [(v, c, st) + grade(v) for v, c, st in lv]
-    lv.sort(key=lambda z: (rank[z[2]], "ABC?".index(z[3] or "?")))
+    pri = {}
+    for v, c, st, g, r in lv:
+        blo, bhi, stop, tlo = (num(v.get(k)) for k in ("buyLo", "buyHi", "stop", "trimLo"))
+        rr = num(v.get("rr"))
+        if rr is None and None not in (blo, bhi, stop, tlo) and (blo + bhi) / 2 > stop: rr = (tlo - (blo + bhi) / 2) / ((blo + bhi) / 2 - stop)
+        p = v.get("priorityOverride") if v.get("priorityOverride") in (1, 2, 3) else v.get("priority") if v.get("priority") in (1, 2, 3) else None
+        if p is None and "priority" not in v and blo is not None and g in ("A", "B") and rr is not None:
+            p = 1 if (g == "A" and rr >= 2) or (g == "B" and rr >= 3 and (r.get("group") == "防守" or r.get("state") == "趋势")) else 2 if rr >= 2 else 3
+        pri[v["ticker"]] = (p, rr)
+    buys = [pri[v["ticker"]][0] or 9 for v, c, st, g, r in lv if st == "buy"]
+    top = min(buys) if buys else None
+    def role(v, st):
+        if v.get("role") in ("今天的动作", "备选"): return "act" if v["role"] == "今天的动作" else "alt"
+        if st in ("stop", "trim"): return "act"
+        if st == "buy": return "act" if (pri[v["ticker"]][0] or 9) == top else "alt"
+        return ""
+    lv.sort(key=lambda z: (rank[z[2]], pri[z[0]["ticker"]][0] or 9, "ABC?".index(z[3] or "?")))
 
     def why(l, v, r):
         if l == "zh" and v.get("gradeWhy"): return v["gradeWhy"]
@@ -274,14 +296,18 @@ def box(E, tri):
         out = ""
         for v, c, st, g, r in lv:
             tag = {"stop": "bad", "trim": "warn", "buy": "ok", "": "n"}[st]
+            p, rr = pri[v["ticker"]]; ro = role(v, st)
+            meta = " · ".join(x for x in (f'{t["pL"]} {p}' if p else "", f'{t["rr"]} {rr:.1f}' if rr is not None else "",
+                                           (t["mine"] + (f'：{v["overrideWhy"]}' if v.get("overrideWhy") and l != "en" else "")) if v.get("priorityOverride") in (1, 2, 3) else "",
+                                           v.get("priorityWhy") if l == "zh" and v.get("priorityWhy") else "") if x)
             act = {"stop": v.get("onStop"), "trim": v.get("onTrim"), "buy": v.get("onBuy")}.get(st)
             plans = "".join(f"<p>{E(x)}</p>" for x in (v.get("onBuy"), v.get("onStop"), v.get("onTrim")) if x)
-            out += (f'<tr class="hit"><td>{f'<span class="bd-gr g{g}">{g}</span> ' if g else ""}<b>{E(v["ticker"])}</b> <em class="lv-n">{E(tr(v.get("name", ""), NAME, l))}</em></td><td><span class="bd-tag {tag}">{t["lvS"][st]}</span></td><td class="num">{"—" if c is None else f"{c:.2f}"}</td>'
+            out += (f'<tr class="hit"><td>{f'<span class="bd-gr g{g}">{g}</span> ' if g else ""}{f'<span class="bd-p p{p}">P{p}</span> ' if p else ""}<b>{E(v["ticker"])}</b> <em class="lv-n">{E(tr(v.get("name", ""), NAME, l))}</em></td><td><span class="bd-tag {tag}">{t["lvS"][st]}</span>{f' <span class="bd-tag role {ro}">{t["role"][ro]}</span>' if ro else ""}</td><td class="num">{"—" if c is None else f"{c:.2f}"}</td>'
                     f'<td class="num">{rng(v.get("buyLo"), v.get("buyHi")) or t["noBuy"]}</td><td class="num">{rng(v.get("stop"), None) or "—"}</td>'
                     f'<td class="num">{rng(v.get("trimLo"), v.get("trimHi")) or "—"}</td></tr>'
-                    f'<tr><td class="pl" colspan="6">' + (f'<b>{E(act)}</b><br>' if act else "") + (f'<span>{E(why(l, v, r))}</span>' if g else "") +
+                    f'<tr><td class="pl" colspan="6">' + (f'<b>{E(act)}</b><br>' if act else "") + (f'<span>{E(why(l, v, r))}</span>' if g else "") + (f'<br><span class="bd-meta">{E(meta)}</span>' if meta else "") +
                     (f'<details><summary>{t["plan"]}{(" · " + only) if only else ""}</summary>{plans}</details>' if plans else "") + "</td></tr>")
-        return (f'<h3>{t["lv"]}</h3><p class="bd-note" style="margin:0 0 8px">{t["lvP"]} {t["gr"]}</p><div class="bd-scroll"><table class="bd-lv"><thead><tr>' +
+        return (f'<h3>{t["lv"]}</h3><p class="bd-note" style="margin:0 0 8px">{t["lvP"]} {t["gr"]} {t["pri"]}</p><div class="bd-scroll"><table class="bd-lv"><thead><tr>' +
                 "".join(f"<th>{h}</th>" for h in t["lvTh"]) + f'</tr></thead><tbody>{out}</tbody></table></div><span class="bd-dis">{t["dis"]}</span>')
 
     def rules(l):
