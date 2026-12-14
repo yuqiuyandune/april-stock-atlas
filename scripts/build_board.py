@@ -50,7 +50,7 @@ LIGHT_T = {"红": ("红灯", "紅燈", "red"), "黄": ("黄灯", "黃燈", "ambe
 STC = {"趋势": "ok", "箱体": "warn", "反弹": "bad", "进攻": "ok", "震荡": "warn", "防守": "bad"}
 
 T = {
-    "zh": {"pri": "优先级：计划是 April 自己定的，不是每个都要买；几个同时进入低吸区时，只做优先级最高的那个，其余是备选。", "pL": "优先级", "rr": "盈亏比", "mine": "April 自己设的", "role": {"act": "今天的动作", "alt": "备选"}, "gr": "等级：A 触发低吸可正常仓位；B 只用半仓、等确认；B- 派发中（OBV 下降且 U/D 低于 0.8），要等 OBV 拐头向上才半仓买，优先级最多 3；C 不做低吸，只看止损和站回价。", "grW": {"above": "200 日线上", "below": "200 日线下", "up": "且向上", "nup": "但没向上", "obvD": "OBV 下降", "obvN": "OBV 不降"}, "lv": "关键价位：到了就按计划做", "lvP": "按最新收盘对照：跌破止损、到减仓区、进入低吸区的排在最前。", "lvTh": ["代码", "现在", "收盘", "低吸区", "止损", "减仓区"], "lvS": {"stop": "跌破止损", "trim": "到减仓区", "buy": "进入低吸区", "": "未触发"}, "noBuy": "不买", "plan": "计划",
+    "zh": {"sbN": "股债对照：股跌债涨是正常避险（黄灯），股债同跌是危险（红灯）。按 1 个月涨跌 ±1% 判断。", "pri": "优先级：计划是 April 自己定的，不是每个都要买；几个同时进入低吸区时，只做优先级最高的那个，其余是备选。", "pL": "优先级", "rr": "盈亏比", "mine": "April 自己设的", "role": {"act": "今天的动作", "alt": "备选"}, "gr": "等级：A 触发低吸可正常仓位；B 只用半仓、等确认；B- 派发中（OBV 下降且 U/D 低于 0.8），要等 OBV 拐头向上才半仓买，优先级最多 3；C 不做低吸，只看止损和站回价。", "grW": {"above": "200 日线上", "below": "200 日线下", "up": "且向上", "nup": "但没向上", "obvD": "OBV 下降", "obvN": "OBV 不降"}, "lv": "关键价位：到了就按计划做", "lvP": "按最新收盘对照：跌破止损、到减仓区、进入低吸区的排在最前。", "lvTh": ["代码", "现在", "收盘", "低吸区", "止损", "减仓区"], "lvS": {"stop": "跌破止损", "trim": "到减仓区", "buy": "进入低吸区", "": "未触发"}, "noBuy": "不买", "plan": "计划",
            "lbl": "每日板块趋势看板", "h": "大盘{m}，{n} 个指数和板块里：趋势 {a}、箱体 {b}、反弹 {c}",
            "sell": "卖方主导（OBV 下降、上涨量不到下跌量的 0.8 倍）的有 {s} 个。", "asof": "数据日期 {d}",
            "mk": "大盘（SPY 周线）", "spy": "SPY 周收盘", "ma5": "5 周线", "vs5": "离 5 周线", "turn": "本周拐头价",
@@ -64,7 +64,7 @@ T = {
                  "板块：高出 200 日线 3% 以上且 200 日线向上是趋势；低于 200 日线 3% 以上是反弹；中间是箱体。均线都用 SMA，看收盘价。",
                  "红绿灯：10 年期美债 1 个月升 0.25 个百分点以上为红；美元指数 1 个月涨 2% 以上为红；两个比值低于自己 50 日均线 1% 以上为红，高出 1% 以上为绿。"],
            "only": ""},
-    "tw": {"pri": "優先級：計畫是 April 自己定的，不是每個都要買；幾個同時進入低吸區時，只做優先級最高的那個，其餘是備選。", "pL": "優先級", "rr": "盈虧比", "mine": "April 自己設的", "role": {"act": "今天的動作", "alt": "備選"}, "gr": "等級：A 觸發低吸可正常部位；B 只用半倉、等確認；B- 派發中（OBV 下降且 U/D 低於 0.8），要等 OBV 拐頭向上才半倉買，優先級最多 3；C 不做低吸，只看停損和站回價。", "grW": {"above": "200 日線上", "below": "200 日線下", "up": "且向上", "nup": "但沒向上", "obvD": "OBV 下降", "obvN": "OBV 不降"}, "lv": "關鍵價位：到了就按計畫做", "lvP": "按最新收盤對照：跌破停損、到減碼區、進入低吸區的排在最前。", "lvTh": ["代碼", "現在", "收盤", "低吸區", "停損", "減碼區"], "lvS": {"stop": "跌破停損", "trim": "到減碼區", "buy": "進入低吸區", "": "未觸發"}, "noBuy": "不買", "plan": "計畫",
+    "tw": {"sbN": "股債對照：股跌債漲是正常避險（黃燈），股債同跌是危險（紅燈）。按 1 個月漲跌 ±1% 判斷。", "pri": "優先級：計畫是 April 自己定的，不是每個都要買；幾個同時進入低吸區時，只做優先級最高的那個，其餘是備選。", "pL": "優先級", "rr": "盈虧比", "mine": "April 自己設的", "role": {"act": "今天的動作", "alt": "備選"}, "gr": "等級：A 觸發低吸可正常部位；B 只用半倉、等確認；B- 派發中（OBV 下降且 U/D 低於 0.8），要等 OBV 拐頭向上才半倉買，優先級最多 3；C 不做低吸，只看停損和站回價。", "grW": {"above": "200 日線上", "below": "200 日線下", "up": "且向上", "nup": "但沒向上", "obvD": "OBV 下降", "obvN": "OBV 不降"}, "lv": "關鍵價位：到了就按計畫做", "lvP": "按最新收盤對照：跌破停損、到減碼區、進入低吸區的排在最前。", "lvTh": ["代碼", "現在", "收盤", "低吸區", "停損", "減碼區"], "lvS": {"stop": "跌破停損", "trim": "到減碼區", "buy": "進入低吸區", "": "未觸發"}, "noBuy": "不買", "plan": "計畫",
            "lbl": "每日板塊趨勢看板", "h": "大盤{m}，{n} 個指數和板塊裡：趨勢 {a}、箱體 {b}、反彈 {c}",
            "sell": "賣方主導（OBV 下降、上漲量不到下跌量的 0.8 倍）的有 {s} 個。", "asof": "資料日期 {d}",
            "mk": "大盤（SPY 週線）", "spy": "SPY 週收盤", "ma5": "5 週線", "vs5": "離 5 週線", "turn": "本週拐頭價",
@@ -78,7 +78,7 @@ T = {
                  "板塊：高出 200 日線 3% 以上且 200 日線向上是趨勢；低於 200 日線 3% 以上是反彈；中間是箱體。均線都用 SMA，看收盤價。",
                  "紅綠燈：10 年期美債 1 個月升 0.25 個百分點以上為紅；美元指數 1 個月漲 2% 以上為紅；兩個比值低於自己 50 日均線 1% 以上為紅，高出 1% 以上為綠。"],
            "only": ""},
-    "en": {"pri": "Priority: these are April's own plans, not a list to buy. When several reach their buy zones together, only the top priority is acted on; the rest are backups.", "pL": "Priority", "rr": "reward/risk", "mine": "set by April", "role": {"act": "Today's action", "alt": "Backup"}, "gr": "Grades: A, a buy-zone trigger can take a normal position; B, half size and wait for confirmation; B-, distribution (OBV falling, U/D under 0.8): half size only after OBV turns up, priority 3 at most; C, no dip buying, only the stop and the reclaim price matter.", "grW": {"above": "above the 200-day", "below": "below the 200-day", "up": "and rising", "nup": "but not rising", "obvD": "OBV falling", "obvN": "OBV not falling"}, "lv": "Key levels: act on the plan when price gets there", "lvP": "Checked against the latest close: stop hit, trim zone and buy zone come first.", "lvTh": ["Ticker", "Now", "Close", "Buy zone", "Stop", "Trim zone"], "lvS": {"stop": "Stop hit", "trim": "Trim zone", "buy": "Buy zone", "": "No trigger"}, "noBuy": "not buying", "plan": "Plan",
+    "en": {"sbN": "Stocks vs bonds: stocks down with bonds up is a normal flight to safety (amber); both falling is danger (red). Judged on 1-month moves of ±1%.", "pri": "Priority: these are April's own plans, not a list to buy. When several reach their buy zones together, only the top priority is acted on; the rest are backups.", "pL": "Priority", "rr": "reward/risk", "mine": "set by April", "role": {"act": "Today's action", "alt": "Backup"}, "gr": "Grades: A, a buy-zone trigger can take a normal position; B, half size and wait for confirmation; B-, distribution (OBV falling, U/D under 0.8): half size only after OBV turns up, priority 3 at most; C, no dip buying, only the stop and the reclaim price matter.", "grW": {"above": "above the 200-day", "below": "below the 200-day", "up": "and rising", "nup": "but not rising", "obvD": "OBV falling", "obvN": "OBV not falling"}, "lv": "Key levels: act on the plan when price gets there", "lvP": "Checked against the latest close: stop hit, trim zone and buy zone come first.", "lvTh": ["Ticker", "Now", "Close", "Buy zone", "Stop", "Trim zone"], "lvS": {"stop": "Stop hit", "trim": "Trim zone", "buy": "Buy zone", "": "No trigger"}, "noBuy": "not buying", "plan": "Plan",
            "lbl": "Daily sector trend board", "h": "Market: {m}. Of {n} indexes and sectors: {a} trend, {b} range, {c} rebound",
            "sell": "{s} are seller-led (OBV falling, up-day volume under 0.8x down-day volume).", "asof": "Data as of {d}",
            "mk": "Market (SPY, weekly)", "spy": "SPY weekly close", "ma5": "5-week SMA", "vs5": "From the 5-week SMA", "turn": "Turn-up price this week",
@@ -234,13 +234,34 @@ def box(E, tri):
         return (f'<details><summary>{t["tbl"]}</summary><div class="bd-scroll"><table><thead><tr>' + "".join(f"<th>{h}</th>" for h in t["th"]) +
                 f'</tr></thead><tbody>{body}</tbody></table></div><p class="bd-note">{t["tblN"]}</p></details>')
 
+    def sb(l, r):
+        """The stock-bond row (ticker TLT): item, change and meaning written from its fields for tw / en."""
+        tc, sc, v2, ud = num(r.get("chg1m")), num(r.get("spyChg1m")), num(r.get("vs200")), num(r.get("udvol"))
+        if l == "zh" or tc is None or sc is None: return None
+        sd, bd = (-1 if sc <= -1 else 1 if sc >= 1 else 0), (-1 if tc <= -1 else 1 if tc >= 1 else 0)
+        k = "both" if sd < 0 and bd < 0 else "hedge" if sd < 0 and bd > 0 else "rot" if sd > 0 and bd < 0 else "ok"
+        if l == "tw":
+            item = "股債對照：長債 TLT vs 標普 SPY"
+            ch = f"1 個月 TLT {pct(tc)}、SPY {pct(sc)}" + (f"；TLT 離 200 日線 {pct(v2)}，OBV {tr(r.get('obv', ''), DIR, l)}，U/D {ud:.2f}" if v2 is not None and ud is not None else "")
+            m = {"both": "股債同跌：危險，資金在撤出", "hedge": "股跌債漲：正常避險，資金躲進長債", "rot": "股漲債跌：資金從債市轉進股市", "ok": "股債沒有反向的壓力"}[k]
+        else:
+            item = "Stocks vs bonds: TLT vs SPY"
+            ch = f"1 month: TLT {pct(tc)}, SPY {pct(sc)}" + (f"; TLT {pct(v2)} from its 200-day, OBV {tr(r.get('obv', ''), DIR, l)}, U/D {ud:.2f}" if v2 is not None and ud is not None else "")
+            m = {"both": "Stocks and bonds both falling: danger, money is leaving", "hedge": "Stocks down, bonds up: a normal flight to safety",
+                 "rot": "Stocks up, bonds down: money rotating from bonds to stocks", "ok": "No stress between stocks and bonds"}[k]
+        return item, ch, m
+
     def lights(l):
         t = T[l]
+        def row(r):
+            x = sb(l, r) if r.get("ticker") == "TLT" else None
+            return dict(r, item=x[0], change=x[1], meaning=x[2], _raw=1) if x else r
         items = "".join(f'<div class="bd-lt"><i class="bd-bulb bd-pt {LIGHT.get(r.get("light"), "")}" style="position:static;margin-left:0" aria-label="{tr(r.get("light"), LIGHT_T, l)}"></i>'
                         f'<div>{E(tr(r.get("item", ""), MAC, l))}<b class="num">{E(r.get("value", ""))}</b>{E(r.get("change", "") if l != "en" else r.get("change", "").replace("个百分点", "pt").replace("（1 个月）", " (1 month)").replace("（相对 50 日均线）", " vs 50-day avg"))}'
-                        f'<span>{E(tr(r.get("meaning", ""), MAC, l))}</span></div></div>' for r in mac)
+                        f'<span>{E(tr(r.get("meaning", ""), MAC, l))}</span></div></div>' for r in map(row, mac))
         if l == "tw": items = items.replace("个百分点", "個百分點").replace("个月", "個月").replace("（相对 50 日均线）", "（相對 50 日均線）")
-        return f'<h3>{t["mac"]}</h3><div class="bd-lights">{items}</div>' if mac else ""
+        note = f'<p class="bd-note">{t["sbN"]}</p>' if any(r.get("ticker") == "TLT" for r in mac) else ""
+        return f'<h3>{t["mac"]}</h3><div class="bd-lights">{items}</div>{note}' if mac else ""
 
     closes = {r.get("ticker"): num(r.get("close")) for r in rows}
     lv = []
