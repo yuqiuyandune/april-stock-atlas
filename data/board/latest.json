@@ -347,7 +347,14 @@
    "trimHi": 727,
    "onBuy": "反弹账户：在 686–690 连续 3 天收盘不破才小仓买，止损 686 下方",
    "onStop": "收盘跌破 686：反弹单全部止损，中长线继续只做定投",
-   "onTrim": "到 720–727：反弹单先卖一半，过不去就全走"
+   "onTrim": "到 720–727：反弹单先卖一半，过不去就全走",
+   "grade": "C",
+   "gradeWhy": "200 日线下，OBV 下降，上涨量 0.66 倍于下跌量",
+   "priority": null,
+   "priorityWhy": "健康度 C，不进低吸",
+   "rr": null,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "QQQ",
@@ -359,7 +366,14 @@
    "trimHi": 686,
    "onBuy": "不买，只观察",
    "onStop": "收盘跌破 606：又破新低，继续回避",
-   "onTrim": "站回 686：才重新考虑"
+   "onTrim": "站回 686：才重新考虑",
+   "grade": "C",
+   "gradeWhy": "200 日线下，OBV 下降，上涨量 0.63 倍于下跌量",
+   "priority": null,
+   "priorityWhy": "健康度 C，不进低吸",
+   "rr": null,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "RSP",
@@ -371,7 +385,14 @@
    "trimHi": 216,
    "onBuy": "207–209（11 月低点附近）：出止跌信号再小仓买",
    "onStop": "收盘跌破 205.9：走",
-   "onTrim": "到 216（50 日线）：先减一半"
+   "onTrim": "到 216（50 日线）：先减一半",
+   "grade": "B",
+   "gradeWhy": "OBV 下降",
+   "priority": 2,
+   "priorityWhy": "健康度 B，盈亏比 3.8，进攻板块",
+   "rr": 3.8,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "IWM",
@@ -383,7 +404,14 @@
    "trimHi": 274.6,
    "onBuy": "不买，只观察",
    "onStop": "收盘跌破 256：又破新低，继续回避",
-   "onTrim": "站回 274.6：才重新考虑"
+   "onTrim": "站回 274.6：才重新考虑",
+   "grade": "C",
+   "gradeWhy": "200 日线下，OBV 下降，上涨量 0.80 倍于下跌量",
+   "priority": null,
+   "priorityWhy": "健康度 C，不进低吸",
+   "rr": null,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLK",
@@ -395,7 +423,14 @@
    "trimHi": 172.7,
    "onBuy": "不买，只观察",
    "onStop": "收盘跌破 148：又破新低，继续回避",
-   "onTrim": "站回 172.7：才重新考虑"
+   "onTrim": "站回 172.7：才重新考虑",
+   "grade": "C",
+   "gradeWhy": "200 日线下，OBV 下降，上涨量 0.62 倍于下跌量",
+   "priority": null,
+   "priorityWhy": "健康度 C，不进低吸",
+   "rr": null,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "SOXX",
@@ -407,7 +442,14 @@
    "trimHi": 153.8,
    "onBuy": "不买，只观察",
    "onStop": "收盘跌破 118：又破新低，继续回避",
-   "onTrim": "站回 153.8：才重新考虑"
+   "onTrim": "站回 153.8：才重新考虑",
+   "grade": "C",
+   "gradeWhy": "200 日线下，OBV 下降，上涨量 0.63 倍于下跌量",
+   "priority": null,
+   "priorityWhy": "健康度 C，不进低吸",
+   "rr": null,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "IGV",
@@ -419,7 +461,14 @@
    "trimHi": 104,
    "onBuy": "91–95.7：箱体下半段，出止跌信号再小仓买",
    "onStop": "收盘跌破 90.9：走",
-   "onTrim": "到 103 附近（50 日线）：先减一半"
+   "onTrim": "到 103 附近（50 日线）：先减一半",
+   "grade": "B",
+   "gradeWhy": "卖方量多",
+   "priority": 2,
+   "priorityWhy": "健康度 B，盈亏比 3.9，进攻板块",
+   "rr": 3.9,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLC",
@@ -431,7 +480,14 @@
    "trimHi": 111.5,
    "onBuy": "100–102 箱底：出止跌信号再小仓买",
    "onStop": "收盘跌破 98.9：箱体破了，走",
-   "onTrim": "到 111.5（200 日线）：先减一半"
+   "onTrim": "到 111.5（200 日线）：先减一半",
+   "grade": "B",
+   "gradeWhy": "在 200 日线下",
+   "priority": 2,
+   "priorityWhy": "健康度 B，盈亏比 5.0，进攻板块",
+   "rr": 5,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLY",
@@ -443,7 +499,14 @@
    "trimHi": 122,
    "onBuy": "108–110（10 月低点区）：出止跌信号再小仓买",
    "onStop": "收盘跌破 106.9：走",
-   "onTrim": "到 122 前高：先减一半"
+   "onTrim": "到 122 前高：先减一半",
+   "grade": "B",
+   "gradeWhy": "OBV 下降，卖方量多，200 日线没向上",
+   "priority": 2,
+   "priorityWhy": "健康度 B，盈亏比 6.2，进攻板块",
+   "rr": 6.2,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLF",
@@ -455,7 +518,14 @@
    "trimHi": 56.5,
    "onBuy": "不买，只观察",
    "onStop": "收盘跌破 52.8：转弱确认，继续回避",
-   "onTrim": "站回 56.2（50 日线）：才重新考虑"
+   "onTrim": "站回 56.2（50 日线）：才重新考虑",
+   "grade": "C",
+   "gradeWhy": "200 日线下，OBV 下降，上涨量 0.84 倍于下跌量",
+   "priority": null,
+   "priorityWhy": "健康度 C，不进低吸",
+   "rr": null,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "KRE",
@@ -467,7 +537,14 @@
    "trimHi": 70.5,
    "onBuy": "不买，只观察",
    "onStop": "收盘跌破 60.7：继续回避",
-   "onTrim": "站回 70（50 日线）：才重新考虑"
+   "onTrim": "站回 70（50 日线）：才重新考虑",
+   "grade": "C",
+   "gradeWhy": "200 日线下，OBV 下降，上涨量 0.42 倍于下跌量",
+   "priority": null,
+   "priorityWhy": "健康度 C，不进低吸",
+   "rr": null,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLI",
@@ -479,7 +556,14 @@
    "trimHi": 167,
    "onBuy": "155–157（11 月低点）：出止跌信号再小仓买",
    "onStop": "收盘跌破 153：走",
-   "onTrim": "到 167（50 日线）：先减一半"
+   "onTrim": "到 167（50 日线）：先减一半",
+   "grade": "B",
+   "gradeWhy": "在 200 日线下，卖方量多",
+   "priority": 2,
+   "priorityWhy": "健康度 B，盈亏比 3.7，进攻板块",
+   "rr": 3.7,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLB",
@@ -491,7 +575,14 @@
    "trimHi": 51.1,
    "onBuy": "47.8–48.3（前低）：出止跌信号再小仓买",
    "onStop": "收盘跌破 47.3：走",
-   "onTrim": "到 51.1（50 和 200 日线）：先减一半"
+   "onTrim": "到 51.1（50 和 200 日线）：先减一半",
+   "grade": "B",
+   "gradeWhy": "在 200 日线下，OBV 下降",
+   "priority": 2,
+   "priorityWhy": "健康度 B，盈亏比 4.1，进攻板块",
+   "rr": 4.1,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLE",
@@ -503,7 +594,14 @@
    "trimHi": 64.5,
    "onBuy": "55.6–56.8：出止跌信号再小仓买",
    "onStop": "收盘跌破 52.3：走",
-   "onTrim": "到 64 附近（50 日线）：先减一半"
+   "onTrim": "到 64 附近（50 日线）：先减一半",
+   "grade": "B",
+   "gradeWhy": "在 200 日线下，OBV 下降，卖方量多",
+   "priority": 3,
+   "priorityWhy": "健康度 B，盈亏比 2.0，防守或趋势板块",
+   "rr": 2,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLV",
@@ -513,9 +611,16 @@
    "stop": 158,
    "trimLo": 189,
    "trimHi": 190,
-   "onBuy": "回到 162–166 支撑：趋势票回踩，分批买",
+   "onBuy": "回到 162–166 支撑，而且 OBV 拐头向上才买（现在在派发）：半仓分批",
    "onStop": "收盘跌破 158：趋势坏了，走",
-   "onTrim": "到 189–190 前高：先减一部分"
+   "onTrim": "到 189–190 前高：先减一部分",
+   "grade": "B-",
+   "gradeWhy": "过热+派发：离 200 日线 +10.1%，OBV 下降，上涨量只有下跌量的 0.67 倍",
+   "priority": 3,
+   "priorityWhy": "派发中，等 OBV 拐头才升级（盈亏比 4.2）",
+   "rr": 4.2,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLP",
@@ -527,7 +632,14 @@
    "trimHi": 92.7,
    "onBuy": "回到 85.2–86.5（200 日线附近）：趋势票回踩，分批买",
    "onStop": "收盘跌破 83.5：趋势坏了，走",
-   "onTrim": "到 92.7 前高：先减一部分"
+   "onTrim": "到 92.7 前高：先减一部分",
+   "grade": "B",
+   "gradeWhy": "OBV 下降",
+   "priority": 2,
+   "priorityWhy": "健康度 B，盈亏比 2.9，防守或趋势板块",
+   "rr": 2.9,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLU",
@@ -539,7 +651,14 @@
    "trimHi": 46.6,
    "onBuy": "箱底 39–40：出止跌信号再小仓买",
    "onStop": "收盘跌破 38.9：箱体破了，走",
-   "onTrim": "到 46.6 箱顶：减一半；放量站上并回踩不破，才按趋势拿"
+   "onTrim": "到 46.6 箱顶：减一半；放量站上并回踩不破，才按趋势拿",
+   "grade": "B",
+   "gradeWhy": "在 200 日线下",
+   "priority": 1,
+   "priorityWhy": "健康度 B，盈亏比 11.8，防守或趋势板块",
+   "rr": 11.8,
+   "status": "未触发",
+   "role": ""
   },
   {
    "ticker": "XLRE",
@@ -551,7 +670,14 @@
    "trimHi": 45.1,
    "onBuy": "40.3–41 箱底：出止跌信号再小仓买",
    "onStop": "收盘跌破 39.7：走",
-   "onTrim": "到 45.1 箱顶：先减一半"
+   "onTrim": "到 45.1 箱顶：先减一半",
+   "grade": "B",
+   "gradeWhy": "200 日线没向上",
+   "priority": 1,
+   "priorityWhy": "健康度 B，盈亏比 4.7，防守或趋势板块",
+   "rr": 4.7,
+   "status": "未触发",
+   "role": ""
   }
  ]
 }
