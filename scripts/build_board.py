@@ -5,7 +5,9 @@ then committed here; .github/workflows/board.yml rebuilds and deploys the site o
   {"rows":[{ticker,name,group,date,close,chg1d,chg1m,vs50,ma50dir,vs200,ma200dir,state,obv,udvol}],
    "market":{date,spy,ma5w,ma5wdir,state,turnUp,vs5w},
    "mac":[{item,value,change,light,meaning}],
-   "notes":{asof,long,short,watch,avoid, optional en:{asof,long,short,watch,avoid}, optional tw:{...}}}
+   "notes":{asof,long,short,watch,avoid, optional en:{asof,long,short,watch,avoid}, optional tw:{...}},
+   "levels":[{ticker,name,buyLo,buyHi,stop,trimLo,trimHi,onBuy,onStop,onTrim}] (optional; buyLo/buyHi null = not buying)}
+Levels against the close: close < stop = stop hit; close >= trimLo = in the trim zone; buyLo <= close <= buyHi = in the buy zone.
 Values of state / direction / obv / group / light are the fixed Chinese words of the rules below; they are translated here.
 The notes are April's personal learning record, shown with a "not investment advice" line.
 
@@ -41,7 +43,8 @@ LIGHT_T = {"红": ("红灯", "紅燈", "red"), "黄": ("黄灯", "黃燈", "ambe
 STC = {"趋势": "ok", "箱体": "warn", "反弹": "bad", "进攻": "ok", "震荡": "warn", "防守": "bad"}
 
 T = {
-    "zh": {"lbl": "每日板块趋势看板", "h": "大盘{m}，{n} 个指数和板块里：趋势 {a}、箱体 {b}、反弹 {c}",
+    "zh": {"lv": "关键价位：到了就按计划做", "lvP": "按最新收盘对照：跌破止损、到减仓区、进入低吸区的排在最前。", "lvTh": ["代码", "现在", "收盘", "低吸区", "止损", "减仓区"], "lvS": {"stop": "跌破止损", "trim": "到减仓区", "buy": "进入低吸区", "": "未触发"}, "noBuy": "不买", "plan": "计划",
+           "lbl": "每日板块趋势看板", "h": "大盘{m}，{n} 个指数和板块里：趋势 {a}、箱体 {b}、反弹 {c}",
            "sell": "卖方主导（OBV 下降、上涨量不到下跌量的 0.8 倍）的有 {s} 个。", "asof": "数据日期 {d}",
            "mk": "大盘（SPY 周线）", "spy": "SPY 周收盘", "ma5": "5 周线", "vs5": "离 5 周线", "turn": "本周拐头价",
            "mkN": "周五收盘才算定。拐头价：本周收盘高过它，5 周线才会向上拐。",
@@ -54,7 +57,8 @@ T = {
                  "板块：高出 200 日线 3% 以上且 200 日线向上是趋势；低于 200 日线 3% 以上是反弹；中间是箱体。均线都用 SMA，看收盘价。",
                  "红绿灯：10 年期美债 1 个月升 0.25 个百分点以上为红；美元指数 1 个月涨 2% 以上为红；两个比值低于自己 50 日均线 1% 以上为红，高出 1% 以上为绿。"],
            "only": ""},
-    "tw": {"lbl": "每日板塊趨勢看板", "h": "大盤{m}，{n} 個指數和板塊裡：趨勢 {a}、箱體 {b}、反彈 {c}",
+    "tw": {"lv": "關鍵價位：到了就按計畫做", "lvP": "按最新收盤對照：跌破停損、到減碼區、進入低吸區的排在最前。", "lvTh": ["代碼", "現在", "收盤", "低吸區", "停損", "減碼區"], "lvS": {"stop": "跌破停損", "trim": "到減碼區", "buy": "進入低吸區", "": "未觸發"}, "noBuy": "不買", "plan": "計畫",
+           "lbl": "每日板塊趨勢看板", "h": "大盤{m}，{n} 個指數和板塊裡：趨勢 {a}、箱體 {b}、反彈 {c}",
            "sell": "賣方主導（OBV 下降、上漲量不到下跌量的 0.8 倍）的有 {s} 個。", "asof": "資料日期 {d}",
            "mk": "大盤（SPY 週線）", "spy": "SPY 週收盤", "ma5": "5 週線", "vs5": "離 5 週線", "turn": "本週拐頭價",
            "mkN": "週五收盤才算定。拐頭價：本週收盤高過它，5 週線才會向上拐。",
@@ -67,7 +71,8 @@ T = {
                  "板塊：高出 200 日線 3% 以上且 200 日線向上是趨勢；低於 200 日線 3% 以上是反彈；中間是箱體。均線都用 SMA，看收盤價。",
                  "紅綠燈：10 年期美債 1 個月升 0.25 個百分點以上為紅；美元指數 1 個月漲 2% 以上為紅；兩個比值低於自己 50 日均線 1% 以上為紅，高出 1% 以上為綠。"],
            "only": ""},
-    "en": {"lbl": "Daily sector trend board", "h": "Market: {m}. Of {n} indexes and sectors: {a} trend, {b} range, {c} rebound",
+    "en": {"lv": "Key levels: act on the plan when price gets there", "lvP": "Checked against the latest close: stop hit, trim zone and buy zone come first.", "lvTh": ["Ticker", "Now", "Close", "Buy zone", "Stop", "Trim zone"], "lvS": {"stop": "Stop hit", "trim": "Trim zone", "buy": "Buy zone", "": "No trigger"}, "noBuy": "not buying", "plan": "Plan",
+           "lbl": "Daily sector trend board", "h": "Market: {m}. Of {n} indexes and sectors: {a} trend, {b} range, {c} rebound",
            "sell": "{s} are seller-led (OBV falling, up-day volume under 0.8x down-day volume).", "asof": "Data as of {d}",
            "mk": "Market (SPY, weekly)", "spy": "SPY weekly close", "ma5": "5-week SMA", "vs5": "From the 5-week SMA", "turn": "Turn-up price this week",
            "mkN": "Final at Friday's close. Turn-up price: a weekly close above it turns the 5-week SMA up.",
@@ -111,14 +116,18 @@ CSS = """
 .bd-scroll{overflow-x:auto}
 .bd table{border-collapse:collapse;width:100%;font-size:13.5px}
 .bd th,.bd td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.bd th:nth-child(-n+2),.bd td:nth-child(-n+2){text-align:left}.bd th{color:var(--muted);font-weight:600;font-size:12.5px}
+.bd th:nth-child(-n+2),.bd td:nth-child(-n+2){text-align:left}.bd-lv th:nth-child(-n+2),.bd-lv td:nth-child(-n+2){text-align:left}.bd th{color:var(--muted);font-weight:600;font-size:12.5px}
 .bd-lights{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px}
 .bd-lt{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.5}
 .bd-bulb{flex:none;width:14px;height:14px;border-radius:50%;margin-top:3px}
 .bd-lt b{display:block;color:var(--ink);font-size:18px}.bd-lt span{display:block;color:var(--ink)}
+.bd-lv td.pl{white-space:normal;text-align:left;color:var(--muted);font-size:13px;padding-top:0;line-height:1.55}
+.bd-lv .lv-n{font-style:normal;color:var(--muted)}.bd-lv tr.hit td{border-bottom:0}.bd-tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.bd-tag.ok{background:color-mix(in srgb,#0b7a52 14%,transparent)}.bd-tag.bad{background:color-mix(in srgb,#c0362c 14%,transparent)}.bd-tag.warn{background:color-mix(in srgb,#d99a1e 18%,transparent)}.bd-tag.n{color:var(--faint)}
+.bd-lv details{margin:0}.bd-lv details summary{font-weight:400;font-size:12.5px}
 .bd details{font-size:13.5px;color:var(--muted)}.bd details summary{cursor:pointer;font-weight:600}.bd details p{margin:6px 0;line-height:1.6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bd .ok{color:#4fd69c}:root:not([data-theme=light]) .bd .bad{color:#ff8a80}:root:not([data-theme=light]) .bd .warn{color:#f0c060}}
-@media (max-width:760px){.bd-top{grid-template-columns:1fr}.bd-row,.bd-ax{grid-template-columns:7.2em minmax(0,1fr) 3.6em}.bd-row .nm em{display:none}.bd-ax .t span.o{display:none}.bd-big{font-size:32px}}
+@media (max-width:760px){.bd-top{grid-template-columns:1fr}.bd-row,.bd-ax{grid-template-columns:7.2em minmax(0,1fr) 3.6em}.bd-row .nm em{display:none}.bd-lv .lv-n{display:none}.bd-ax .t span.o{display:none}.bd-big{font-size:32px}}
 """
 
 
@@ -222,10 +231,41 @@ def box(E, tri):
         if l == "tw": items = items.replace("个百分点", "個百分點").replace("个月", "個月").replace("（相对 50 日均线）", "（相對 50 日均線）")
         return f'<h3>{t["mac"]}</h3><div class="bd-lights">{items}</div>' if mac else ""
 
+    closes = {r.get("ticker"): num(r.get("close")) for r in rows}
+    lv = []
+    for v in d.get("levels") or []:
+        if not isinstance(v, dict) or not v.get("ticker"): continue
+        c = closes.get(v["ticker"]); stop, tlo, blo, bhi = (num(v.get(k)) for k in ("stop", "trimLo", "buyLo", "buyHi"))
+        st = "" if c is None else "stop" if stop is not None and c < stop else "trim" if tlo is not None and c >= tlo else "buy" if blo is not None and bhi is not None and blo <= c <= bhi else ""
+        lv.append((v, c, st))
+    rank = {"stop": 0, "trim": 1, "buy": 2, "": 3}
+    lv.sort(key=lambda z: rank[z[2]])
+
+    def levels(l):
+        if not lv: return ""
+        t = T[l]; only = T[l]["only"].strip()
+        def rng(a, b):
+            a, b = num(a), num(b)
+            if a is None and b is None: return None
+            if a is None or b is None or a == b: return f"{a if a is not None else b:g}"
+            return f"{a:g}–{b:g}"
+        out = ""
+        for v, c, st in lv:
+            tag = {"stop": "bad", "trim": "warn", "buy": "ok", "": "n"}[st]
+            act = {"stop": v.get("onStop"), "trim": v.get("onTrim"), "buy": v.get("onBuy")}.get(st)
+            plans = "".join(f"<p>{E(x)}</p>" for x in (v.get("onBuy"), v.get("onStop"), v.get("onTrim")) if x)
+            out += (f'<tr class="hit"><td><b>{E(v["ticker"])}</b> <em class="lv-n">{E(tr(v.get("name", ""), NAME, l))}</em></td><td><span class="bd-tag {tag}">{t["lvS"][st]}</span></td><td class="num">{"—" if c is None else f"{c:.2f}"}</td>'
+                    f'<td class="num">{rng(v.get("buyLo"), v.get("buyHi")) or t["noBuy"]}</td><td class="num">{rng(v.get("stop"), None) or "—"}</td>'
+                    f'<td class="num">{rng(v.get("trimLo"), v.get("trimHi")) or "—"}</td></tr>'
+                    f'<tr><td class="pl" colspan="6">' + (f'<b>{E(act)}</b>' if act else "") +
+                    (f'<details><summary>{t["plan"]}{(" · " + only) if only else ""}</summary>{plans}</details>' if plans else "") + "</td></tr>")
+        return (f'<h3>{t["lv"]}</h3><p class="bd-note" style="margin:0 0 8px">{t["lvP"]}</p><div class="bd-scroll"><table class="bd-lv"><thead><tr>' +
+                "".join(f"<th>{h}</th>" for h in t["lvTh"]) + f'</tr></thead><tbody>{out}</tbody></table></div><span class="bd-dis">{t["dis"]}</span>')
+
     def rules(l):
         t = T[l]
         return f'<details><summary>{t["rules"]}</summary>' + "".join(f"<p>{p}</p>" for p in t["r"]) + "</details>"
 
     return (f'<section class="box bd" id="board" aria-label="Sector trend board">{tri(head)}'
             f'<div class="bd-top"><div class="bd-card">{tri(market)}</div><div class="bd-card bd-act">{tri(act)}</div></div>'
-            f'<div class="bd-card">{tri(tmap)}</div><div class="bd-card">{tri(lights)}</div>{tri(table)}{tri(rules)}</section>')
+            + (f'<div class="bd-card">{tri(levels)}</div>' if lv else "") + f'<div class="bd-card">{tri(tmap)}</div><div class="bd-card">{tri(lights)}</div>{tri(table)}{tri(rules)}</section>')
