@@ -75,6 +75,13 @@ jobs:
           python3 -I scripts/fetch_volume.py
           if [ -f work/volume_changed ]; then echo "VOL=1" >> "$GITHUB_ENV"; fi
 
+      - name: US stocks up on heavy volume (Nasdaq)
+        # After the step above: it works on the session of data/volume.json and reads each session once.
+        continue-on-error: true
+        run: |
+          python3 -I scripts/fetch_movers.py
+          if [ -f work/movers_changed ]; then echo "MOVERS=1" >> "$GITHUB_ENV"; fi
+
       - name: Options of key ETFs, stocks and insider buys (Nasdaq)
         continue-on-error: true
         run: |
@@ -103,14 +110,14 @@ jobs:
           fi
 
       - name: Build site
-        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.OPT == '1' || env.INST == '1' || env.RISK == '1' || inputs.deploy
+        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.MOVERS == '1' || env.OPT == '1' || env.INST == '1' || env.RISK == '1' || inputs.deploy
         run: |
           python3 -I scripts/build_stack.py
           python3 -I scripts/build_stack.py energy
           python3 -I scripts/build_site.py data/days site/index.html public
 
       - name: Deploy to Cloudflare Pages
-        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.OPT == '1' || env.INST == '1' || env.RISK == '1' || inputs.deploy
+        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.MOVERS == '1' || env.OPT == '1' || env.INST == '1' || env.RISK == '1' || inputs.deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -119,15 +126,16 @@ jobs:
           grep -q "Deployment complete" work/deploy.txt
 
       - name: Commit new data
-        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.OPT == '1' || env.INST == '1' || env.RISK == '1'
+        if: env.ADDED != '' || env.MACRO == '1' || env.VOL == '1' || env.MOVERS == '1' || env.OPT == '1' || env.INST == '1' || env.RISK == '1'
         run: |
           git config user.name "insider-flow-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/days data/macro.json data/volume.json data/recaps data/options.json data/options_hist.json data/stakes.json data/funds.json data/cusip_tickers.json $(ls data/risk.json 2>/dev/null)
+          git add data/days data/macro.json data/volume.json data/recaps data/options.json data/options_hist.json data/stakes.json data/funds.json data/cusip_tickers.json $(ls data/movers.json data/risk.json 2>/dev/null)
           parts=""
           [ -n "$ADDED" ] && parts="Add Form 4 data: $ADDED"
           [ "$MACRO" = "1" ] && parts="${parts:+$parts; }update macro calendar"
           [ "$VOL" = "1" ] && parts="${parts:+$parts; }update price and volume"
+          [ "$MOVERS" = "1" ] && parts="${parts:+$parts; }update stocks up on heavy volume"
           [ "$OPT" = "1" ] && parts="${parts:+$parts; }update options"
           [ "$INST" = "1" ] && parts="${parts:+$parts; }update institutional holdings"
           [ "$RISK" = "1" ] && parts="${parts:+$parts; }update 2018 check"
@@ -145,7 +153,7 @@ jobs:
           echo "could not push the new data commit"; exit 1
 
       - name: Open an issue for withheld days or urgent anomalies
-        if: always() && (hashFiles('work/problems.md') != '' || hashFiles('work/urgent.md') != '' || hashFiles('work/macro_problems.md') != '' || failure())
+        if: always() && (hashFiles('work/problems.md') != '' || hashFiles('work/urgent.md') != '' || hashFiles('work/macro_problems.md') != '' || hashFiles('work/movers_problems.md') != '' || failure())
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -155,6 +163,7 @@ jobs:
             [ -f work/problems.md ] && { echo "## Withheld or missing days"; echo; cat work/problems.md; echo; echo "Withheld days are retried automatically on the next run."; echo; }
             [ -f work/urgent.md ] && { echo "## Urgent anomalies"; echo; cat work/urgent.md; echo; }
             [ -f work/macro_problems.md ] && { echo "## Macro calendar"; echo; cat work/macro_problems.md; echo; echo "Retried automatically on the next run."; echo; }
+            [ -f work/movers_problems.md ] && { echo "## Stocks up on heavy volume"; echo; cat work/movers_problems.md; echo; echo "Retried automatically on the next run."; echo; }
             [ "${{ job.status }}" = "failure" ] && echo "## The run failed. Open the run link for the failing step (nothing was deployed after the failing step)."
             true
           } > issue.md
