@@ -69,7 +69,7 @@ def key(t): return re.sub(r"[^A-Z0-9]", "", (t or "").upper())      # BRK.B in o
 
 def stock_name(n, short):
     """The screener's "Cars.com Inc. Common Stock" -> "Cars.com"."""
-    n = re.split(r"\s+(?:class [a-z]\b|common (?:stock|shares?|units?)|ordinary shares?|american depositary|depositary (?:shares?|receipts?)|subordinate voting|new common)", n, maxsplit=1, flags=re.I)[0]
+    n = re.split(r"\s+(?:class [a-z]\b|common (?:stock|shares?|units?)|ordinary shares?|american depositary|depositary (?:shares?|receipts?)|subordinate voting|new common|common new)", n, maxsplit=1, flags=re.I)[0]
     return short(n)
 
 def who(people, l, h):

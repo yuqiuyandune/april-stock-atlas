@@ -80,8 +80,9 @@ def select(rows, day, analyse_one, pause=0.4):
         except Exception as ex:
             failed.append(r["t"]); print(f"{r['t']}: FAILED {ex}", file=sys.stderr); continue
         finally: time.sleep(pause)
-        # a history on another day, or one that disagrees with the screener (e.g. a split not yet adjusted), proves nothing
-        if x["date"] != day or abs(x["chg"] - r["chg"]) > 1: off.append(r["t"]); continue
+        # a history on another day, or one far from the screener (e.g. a split not yet adjusted), proves nothing;
+        # a point or two apart is a dividend, which the screener adjusts for and the history does not
+        if x["date"] != day or abs(x["chg"] - r["chg"]) > 3: off.append(r["t"]); continue
         if passes(x):
             items.append({"t": r["t"], "n": r["n"], "sector": r["sector"], "cap": int(r["cap"]),
                           **{k: x[k] for k in ("close", "chg", "vol", "rvol", "pos", "hi52", "flags")}})
