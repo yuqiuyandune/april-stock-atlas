@@ -1,7 +1,8 @@
 """Build the homepage (/) of April's Stock Atlas: one entry point to every section.
 
 Top to bottom: the site header (one bar: brand, sections, ticker search, language, subscribe), today's
-overview (date, market-holiday note, five market tiles), today's signals, the next macro events,
+overview (date, market-holiday note, five market tiles), the day's insider trades and the stocks up on
+heavy volume (scripts/build_daily.py), the sector trend board, the next macro events,
 the latest earnings reviews, the largest insider buys and sells, a grid of every section, the
 subscribe band.
 
@@ -341,7 +342,7 @@ def sig_html(l, sigs, of=None, ol=None, inf=None):
 def list_html(rows, cls):
     return "".join(f'<a class="ir" href="/s/{E(r["t"])}.html"><span><b>{E(r["t"])}</b> <em>{E(r["n"])}</em></span><b class="num {cls}">{E(r["v"])}</b></a>' for r in rows)
 
-def body(asof, sigs, buys, sells, vol="", opt="", of=None, ol=None, inst="", inf=None):
+def body(asof, sigs, buys, sells, vol="", opt="", of=None, ol=None, inst="", inf=None, daily=""):
     def today(l):
         t = T[l]
         a = asof.split("-")
@@ -361,7 +362,7 @@ def body(asof, sigs, buys, sells, vol="", opt="", of=None, ol=None, inst="", inf
                         + (f'<label class="dly"><input type="checkbox" name="tag" value="daily"> {T[l]["daily"]}</label>' if DAILY_OPTIN else "") + '</form></section>')
     foot = tri(lambda l: f'<footer class="foot"><span>April\'s Stock Atlas · {T[l]["foot"]}</span><span>{T[l]["src"]}</span></footer>')
     return (f'<main class="home"><section aria-label="Today">{tri(today)}<div class="tiles" id="tiles"></div><p class="tiles-msg" id="tiles-msg" hidden></p></section>'
-            + board_box() +
+            + daily + board_box() +
             f'<section class="box">{cal_h}<div id="cal" class="cal2"></div></section>'
             + (f'<div class="pair">{vol}{opt}</div>' if vol and opt else (vol or opt).replace('<section class="box">', '<section class="box wide">', 1)) + inst.replace('<section class="box">', '<section class="box wide">', 1) +
             f'<section class="box">{earn_h}<div id="earn" class="earn3"></div></section>'
@@ -372,6 +373,13 @@ import importlib.util as _ilu
 _bs = _ilu.spec_from_file_location("build_board", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_board.py"))
 BOARD = _ilu.module_from_spec(_bs); _bs.loader.exec_module(BOARD)
 def board_box(): return BOARD.box(E, tri)
+
+# ------------------------------------------------------------------ insider trades of the day and stocks up on heavy volume (scripts/build_daily.py)
+_ds = _ilu.spec_from_file_location("build_daily", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_daily.py"))
+DAILY = _ilu.module_from_spec(_ds); _ds.loader.exec_module(DAILY)
+class _Helpers:   # what build_daily.py uses from here
+    roles, short_name, money, tri = staticmethod(roles), staticmethod(short_name), staticmethod(money), staticmethod(tri)
+def daily_box(days, tickers): return DAILY.box(days, _Helpers, tickers)
 
 # ------------------------------------------------------------------ the "2018 check" box (data/risk.json, scripts/fetch_risk.py)
 RISK_T = {
@@ -541,11 +549,11 @@ def build(out, days, pages, ba, bc, bv=None, bo=None, bi=None):
 <link rel="canonical" href="{SITE}/"><link rel="alternate" type="application/rss+xml" title="April's Stock Atlas" href="{SITE}/feed.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#131c2a" media="(prefers-color-scheme: dark)">
-<style>{ba.FONTS}{ba.CSS}{HEADER_CSS}{CSS}{RISK_CSS}{BOARD.CSS}</style>
+<style>{ba.FONTS}{ba.CSS}{HEADER_CSS}{CSS}{RISK_CSS}{BOARD.CSS}{DAILY.CSS}</style>
 </head>
 <body>
 {header("home")}
-{body(asof_txt, sigs, buys, sells, vol_box(bv), opt_box(bo), bo.flags_for(bo.load()) if bo and bo.load() else {}, {l: bo.T[l]["f"] for l in LANGS} if bo else None, inst_box(bi), bi.flags_for() if bi else {})}
+{body(asof_txt, sigs, buys, sells, vol_box(bv), opt_box(bo), bo.flags_for(bo.load()) if bo and bo.load() else {}, {l: bo.T[l]["f"] for l in LANGS} if bo else None, inst_box(bi), bi.flags_for() if bi else {}, daily_box(days, tickers))}
 {JS.replace("__VT__", json.dumps(vt, ensure_ascii=False)).replace("__VD__", json.dumps(vd)).replace("__T__", json.dumps(T, ensure_ascii=False)).replace("__EV__", json.dumps(ev, ensure_ascii=False, separators=(",", ":"))).replace("__CK__", json.dumps(ck, ensure_ascii=False))}
 {HEADER_JS.replace("__TICKERS__", json.dumps(tickers, separators=(",", ":"))).replace("__PH__", json.dumps(SEARCH_PH, ensure_ascii=False))}
 {ba.JS % json.dumps(titles, ensure_ascii=False)}
