@@ -1,53 +1,38 @@
 {
-"updated": "2026-12-22",
+"updated": "2026-12-25",
 "sources": {
 "fomc": {
-"ok": "2026-12-22",
+"ok": "2026-12-25",
 "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
 "n": 11
 },
 "cpi": {
-"ok": "2026-12-22",
+"ok": "2026-12-25",
 "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
 "n": 14
 },
 "jobs": {
-"ok": "2026-12-22",
+"ok": "2026-12-25",
 "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
 "n": 14
 },
 "ppi": {
-"ok": "2026-12-22",
+"ok": "2026-12-25",
 "url": "https://www.bls.gov/schedule/news_release/ppi.htm",
 "n": 14
 },
 "bea": {
-"ok": "2026-12-22",
+"ok": "2026-12-25",
 "url": "https://www.bea.gov/news/schedule/full",
-"n": 10
+"n": 8
 },
 "nyse": {
-"ok": "2026-12-22",
+"ok": "2026-12-25",
 "url": "https://www.nyse.com/markets/hours-calendars",
 "n": 25
 }
 },
 "events": [
-{
-"date": "2026-08-26",
-"time": "08:30",
-"kind": "gdp",
-"ref": "2026Q2",
-"est": "2nd",
-"src": "bea"
-},
-{
-"date": "2026-08-26",
-"time": "08:30",
-"kind": "pce",
-"ref": "2026-07",
-"src": "bea"
-},
 {
 "date": "2026-09-07",
 "time": null,
