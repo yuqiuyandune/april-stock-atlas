@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-28",
+"updated": "2026-12-29",
 "sources": {
 "fomc": {
 "ok": "2026-12-28",
@@ -27,21 +27,12 @@
 "n": 8
 },
 "nyse": {
-"ok": "2026-12-25",
+"ok": "2026-12-29",
 "url": "https://www.nyse.com/markets/hours-calendars",
-"n": 25,
-"failed": "2026-12-28",
-"reported": "2026-12-28"
+"n": 33
 }
 },
 "events": [
-{
-"date": "2026-09-07",
-"time": null,
-"kind": "closed",
-"name": "Labor Day",
-"src": "nyse"
-},
 {
 "date": "2026-09-16",
 "time": "14:00",
@@ -125,19 +116,6 @@
 "src": "bea"
 },
 {
-"date": "2026-11-26",
-"time": null,
-"kind": "closed",
-"name": "Thanksgiving Day",
-"src": "nyse"
-},
-{
-"date": "2026-11-27",
-"time": "13:00",
-"kind": "early",
-"src": "nyse"
-},
-{
 "date": "2026-12-04",
 "time": "08:30",
 "kind": "jobs",
@@ -182,23 +160,10 @@
 "src": "bea"
 },
 {
-"date": "2026-12-24",
-"time": "13:00",
-"kind": "early",
-"src": "nyse"
-},
-{
-"date": "2026-12-25",
-"time": null,
-"kind": "closed",
-"name": "Christmas Day",
-"src": "nyse"
-},
-{
 "date": "2027-01-01",
 "time": null,
 "kind": "closed",
-"name": "New Year’s Day",
+"name": "New Year's Day",
 "src": "nyse"
 },
 {
@@ -553,6 +518,12 @@
 "src": "nyse"
 },
 {
+"date": "2027-11-26",
+"time": "13:00",
+"kind": "early",
+"src": "nyse"
+},
+{
 "date": "2027-12-03",
 "time": "08:30",
 "kind": "jobs",
@@ -622,7 +593,7 @@
 "src": "nyse"
 },
 {
-"date": "2028-07-04",
+"date": "2028-07-05",
 "time": null,
 "kind": "closed",
 "name": "Independence Day",
@@ -644,6 +615,88 @@
 },
 {
 "date": "2028-12-25",
+"time": null,
+"kind": "closed",
+"name": "Christmas Day",
+"src": "nyse"
+},
+{
+"date": "2029-01-01",
+"time": null,
+"kind": "closed",
+"name": "New Year's Day",
+"src": "nyse"
+},
+{
+"date": "2029-01-15",
+"time": null,
+"kind": "closed",
+"name": "Martin Luther King, Jr. Day",
+"src": "nyse"
+},
+{
+"date": "2029-02-19",
+"time": null,
+"kind": "closed",
+"name": "Washington's Birthday",
+"src": "nyse"
+},
+{
+"date": "2029-03-30",
+"time": null,
+"kind": "closed",
+"name": "Good Friday",
+"src": "nyse"
+},
+{
+"date": "2029-05-28",
+"time": null,
+"kind": "closed",
+"name": "Memorial Day",
+"src": "nyse"
+},
+{
+"date": "2029-06-19",
+"time": null,
+"kind": "closed",
+"name": "Juneteenth National Independence Day",
+"src": "nyse"
+},
+{
+"date": "2029-07-03",
+"time": "13:00",
+"kind": "early",
+"src": "nyse"
+},
+{
+"date": "2029-07-05",
+"time": null,
+"kind": "closed",
+"name": "Independence Day",
+"src": "nyse"
+},
+{
+"date": "2029-09-03",
+"time": null,
+"kind": "closed",
+"name": "Labor Day",
+"src": "nyse"
+},
+{
+"date": "2029-11-22",
+"time": null,
+"kind": "closed",
+"name": "Thanksgiving Day",
+"src": "nyse"
+},
+{
+"date": "2029-12-24",
+"time": "13:00",
+"kind": "early",
+"src": "nyse"
+},
+{
+"date": "2029-12-25",
 "time": null,
 "kind": "closed",
 "name": "Christmas Day",
