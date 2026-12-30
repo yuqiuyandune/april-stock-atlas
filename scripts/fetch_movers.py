@@ -21,6 +21,7 @@ import argparse, datetime as dt, importlib.util, json, os, re, sys, time, urllib
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 OUT = os.path.join(ROOT, "data", "movers.json")
+HIST = os.path.join(ROOT, "data", "movers_hist")     # one copy per session, read by fetch_followup.py
 VOLUME = os.path.join(ROOT, "data", "volume.json")
 WORK = os.path.join(ROOT, "work")
 SCREENER = "https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true"
@@ -108,8 +109,10 @@ def main():
         return
     out = {"date": day, "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "source": "Nasdaq", "rule": RULE,
            "screened": len(rows), "candidates": len(cand), "failed": failed, "left_out": off, "items": items}
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":")); f.write("\n")
+    os.makedirs(HIST, exist_ok=True)
+    for path in (OUT, os.path.join(HIST, f"{day}.json")):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, separators=(",", ":")); f.write("\n")
     os.makedirs(WORK, exist_ok=True); open(os.path.join(WORK, "movers_changed"), "w").write("1")
     print(f"{day}: {len(rows)} stocks screened, {len(cand)} candidates, {len(items)} up on heavy volume, failed {failed}, left out {off}")
 
