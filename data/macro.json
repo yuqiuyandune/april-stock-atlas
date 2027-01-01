@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-31",
+"updated": "2027-01-01",
 "sources": {
 "fomc": {
 "ok": "2026-12-31",
@@ -27,7 +27,7 @@
 "n": 8
 },
 "nyse": {
-"ok": "2026-12-29",
+"ok": "2027-01-01",
 "url": "https://www.nyse.com/markets/hours-calendars",
 "n": 33
 }
@@ -593,7 +593,7 @@
 "src": "nyse"
 },
 {
-"date": "2028-07-05",
+"date": "2028-07-04",
 "time": null,
 "kind": "closed",
 "name": "Independence Day",
@@ -669,7 +669,7 @@
 "src": "nyse"
 },
 {
-"date": "2029-07-05",
+"date": "2029-07-04",
 "time": null,
 "kind": "closed",
 "name": "Independence Day",
